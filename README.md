@@ -12,6 +12,7 @@ English | [简体中文](README.zh-CN.md)
 [![Node](https://img.shields.io/badge/node-%3E%3D20.11-339933.svg)](package.json)
 [![pnpm](https://img.shields.io/badge/pnpm-10-F69220.svg)](package.json)
 [![Status](https://img.shields.io/badge/status-early%20preview-orange.svg)](ROADMAP.md)
+[![Release](https://img.shields.io/github/v/release/510125258/DingBanTongShi?include_prereleases&display_name=tag)](https://github.com/510125258/DingBanTongShi/releases)
 
 **[Download the Windows installer](../../releases/latest/download/DingBanTongShi-setup.exe)**
 · [All releases](../../releases)
