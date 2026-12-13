@@ -22,6 +22,7 @@ API。
 
 ## 目录
 
+- [界面预览](#界面预览)
 - [为什么选择 DingBanTongShi](#为什么选择-dingbantongshi)
 - [功能](#功能)
 - [架构](#架构)
@@ -38,6 +39,16 @@ API。
 - [参与贡献](#参与贡献)
 - [安全](#安全)
 - [许可证](#许可证)
+
+## 界面预览
+
+| 工作台 | 我的任务 |
+| --- | --- |
+| [![工作台](docs/screenshots/home.png)](docs/screenshots/home.png) | [![我的任务](docs/screenshots/tasks.png)](docs/screenshots/tasks.png) |
+| **流程编排：浏览器自动化流程** | **运行历史与失败追踪** |
+| [![流程编排](docs/screenshots/designer.png)](docs/screenshots/designer.png) | [![运行历史](docs/screenshots/runs.png)](docs/screenshots/runs.png) |
+
+> 截图来自桌面端真实运行界面，示例任务仅用于展示。
 
 ## 为什么选择 DingBanTongShi
 

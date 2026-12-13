@@ -23,6 +23,7 @@ English | [简体中文](README.zh-CN.md)
 
 ## Contents
 
+- [Screenshots](#screenshots)
 - [Why DingBanTongShi](#why-dingbantongshi)
 - [Features](#features)
 - [Architecture](#architecture)
@@ -39,6 +40,16 @@ English | [简体中文](README.zh-CN.md)
 - [Contributing](#contributing)
 - [Security](#security)
 - [License](#license)
+
+## Screenshots
+
+| Workspace | Tasks |
+| --- | --- |
+| [![Workspace](docs/screenshots/home.png)](docs/screenshots/home.png) | [![Tasks](docs/screenshots/tasks.png)](docs/screenshots/tasks.png) |
+| **Workflow designer: browser automation** | **Run history and failure evidence** |
+| [![Workflow designer](docs/screenshots/designer.png)](docs/screenshots/designer.png) | [![Run history](docs/screenshots/runs.png)](docs/screenshots/runs.png) |
+
+> Captured from the running desktop app with sample tasks for demonstration.
 
 ## Why DingBanTongShi
 
