@@ -589,6 +589,12 @@ in [docs/packaging.md](docs/packaging.md).
 Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) first.
 
+### Community
+
+Scan the QR code to join the DingBanTongShi QQ group (group number: 921122091):
+
+<a href="docs/community/qq-group.png"><img src="docs/community/qq-group.png" alt="DingBanTongShi QQ group QR code" width="320"></a>
+
 - Use the issue templates for bugs and feature requests.
 - Sign off every commit with `git commit -s` (Developer Certificate of Origin).
 - Run `pnpm lint`, `pnpm typecheck` and `pnpm test` before opening a pull request.

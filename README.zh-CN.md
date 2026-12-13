@@ -566,6 +566,12 @@ signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /a <instal
 欢迎贡献。请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 和
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
 
+### 社区交流
+
+扫码加入 QQ 群「顶班同事」（群号：921122091）：
+
+<a href="docs/community/qq-group.png"><img src="docs/community/qq-group.png" alt="顶班同事 QQ 群二维码" width="320"></a>
+
 - 使用 Issue 模板报告缺陷或提出功能建议。
 - 每个提交都要用 `git commit -s` 签署 Developer Certificate of Origin。
 - 提交 PR 前运行 `pnpm lint`、`pnpm typecheck` 和 `pnpm test`。
