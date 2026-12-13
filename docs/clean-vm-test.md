@@ -137,7 +137,7 @@ VM-06 需要人工补充：
   "actualSha256": "028F...",
   "checks": [
     { "name": "os-windows-10-11", "passed": true, "detail": "Microsoft Windows 11 Pro" },
-    { "name": "installer-signer", "passed": true, "detail": "Valid / CN=顶班同事Pilot Signing 2026" },
+    { "name": "installer-signer", "passed": true, "detail": "Valid / CN=DingBanTongShi" },
     { "name": "packaged-demo-success", "passed": true, "detail": "workflow success" },
     { "name": "uninstall-clean", "passed": true, "detail": "install directory removed" }
   ],

@@ -1,7 +1,7 @@
 param(
     [string]$Installer,
     [string]$OutputDir = 'dist/pilot',
-    [string]$Subject = 'CN=DingBanTongShi Pilot Signing 2026'
+    [string]$Subject = 'CN=DingBanTongShi'
 )
 
 $ErrorActionPreference = 'Stop'
