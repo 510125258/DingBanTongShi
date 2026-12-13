@@ -1,0 +1,2801 @@
+{
+  "schemaVersion": "0.1",
+  "workflowId": "sample-full-v0",
+  "name": "示例：覆盖全部 v0 节点",
+  "description": "用于验证 DSL v0 节点、变量、条件、错误字段和图校验。",
+  "metadata": {
+    "platform": "windows",
+    "tags": ["示例", "全量节点"],
+    "templateId": "sample-full-v0"
+  },
+  "variables": {
+    "url": {
+      "type": "string",
+      "value": "https://example.com"
+    },
+    "downloadDir": {
+      "type": "string",
+      "value": "C:/DingBanTongShi/Downloads"
+    },
+    "archiveDir": {
+      "type": "string",
+      "value": "C:/DingBanTongShi/Archive"
+    },
+    "today": {
+      "type": "date",
+      "value": "2026-12-07"
+    },
+    "quantity": {
+      "type": "number",
+      "value": 2
+    },
+    "flag": {
+      "type": "boolean",
+      "value": true
+    },
+    "orders": {
+      "type": "table",
+      "value": [["order-1", "100"]]
+    },
+    "bankPassword": {
+      "type": "secretRef",
+      "value": "bank-main"
+    }
+  },
+  "startNodeId": "n1",
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "browser.open",
+      "params": {
+        "url": "{{url}}",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "n2",
+      "type": "browser.type",
+      "params": {
+        "target": "用户名",
+        "value": "demo"
+      }
+    },
+    {
+      "id": "n3",
+      "type": "browser.select",
+      "params": {
+        "target": "账期",
+        "value": "{{today}}"
+      }
+    },
+    {
+      "id": "n4",
+      "type": "browser.click",
+      "params": {
+        "target": "查询"
+      }
+    },
+    {
+      "id": "n5",
+      "type": "browser.wait",
+      "params": {
+        "for": "element",
+        "target": "结果",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "n6",
+      "type": "browser.readTable",
+      "params": {
+        "target": "订单表格"
+      }
+    },
+    {
+      "id": "n7",
+      "type": "browser.download",
+      "params": {
+        "saveTo": "{{downloadDir}}"
+      }
+    },
+    {
+      "id": "n8",
+      "type": "browser.upload",
+      "params": {
+        "target": "上传按钮",
+        "files": ["C:/DingBanTongShi/upload.csv"]
+      }
+    },
+    {
+      "id": "n9",
+      "type": "desktop.window",
+      "params": {
+        "action": "focus",
+        "title": "Notepad"
+      }
+    },
+    {
+      "id": "n10",
+      "type": "desktop.click",
+      "params": {
+        "target": "保存",
+        "window": "Notepad"
+      }
+    },
+    {
+      "id": "n11",
+      "type": "desktop.type",
+      "params": {
+        "target": "文件名",
+        "value": "report.txt",
+        "window": "Notepad"
+      }
+    },
+    {
+      "id": "n12",
+      "type": "data.excel.read",
+      "params": {
+        "path": "{{downloadDir}}/orders.xlsx",
+        "sheet": "Sheet1"
+      }
+    },
+    {
+      "id": "n13",
+      "type": "data.excel.write",
+      "params": {
+        "path": "{{downloadDir}}/summary.xlsx",
+        "sheet": "Summary",
+        "values": [["order", "amount"]]
+      }
+    },
+    {
+      "id": "n14",
+      "type": "data.csv.read",
+      "params": {
+        "path": "{{downloadDir}}/orders.csv",
+        "delimiter": ",",
+        "encoding": "auto"
+      }
+    },
+    {
+      "id": "n16",
+      "type": "file.copy",
+      "params": {
+        "from": "{{downloadDir}}/summary.xlsx",
+        "to": "{{archiveDir}}/summary.xlsx",
+        "overwrite": true
+      }
+    },
+    {
+      "id": "n17",
+      "type": "file.move",
+      "params": {
+        "from": "{{downloadDir}}/orders.csv",
+        "to": "{{archiveDir}}/orders.csv",
+        "overwrite": true
+      }
+    },
+    {
+      "id": "n18",
+      "type": "file.rename",
+      "params": {
+        "path": "{{archiveDir}}/orders.csv",
+        "newName": "orders-{{today}}.csv"
+      }
+    },
+    {
+      "id": "n19",
+      "type": "file.archive",
+      "params": {
+        "path": "{{archiveDir}}/summary.xlsx",
+        "archiveDir": "{{archiveDir}}",
+        "rule": "byDate"
+      }
+    },
+    {
+      "id": "n20",
+      "type": "logic.if",
+      "params": {
+        "condition": "{{quantity}} > 1 && {{flag}} == true"
+      }
+    },
+    {
+      "id": "n21",
+      "type": "logic.forEach",
+      "params": {
+        "items": "{{orders}}",
+        "itemVariable": "orderRow"
+      }
+    },
+    {
+      "id": "n22",
+      "type": "logic.wait",
+      "params": {
+        "ms": 1000
+      }
+    },
+    {
+      "id": "n23",
+      "type": "data.excel.saveAs",
+      "params": {
+        "path": "{{downloadDir}}/summary.xlsx",
+        "saveTo": "{{archiveDir}}/summary-copy.xlsx",
+        "overwrite": true
+      }
+    },
+    {
+      "id": "n28",
+      "type": "data.csv.write",
+      "params": {
+        "path": "{{downloadDir}}/summary.csv",
+        "values": "{{orders}}",
+        "encoding": "utf-8-sig"
+      }
+    },
+    {
+      "id": "n29",
+      "type": "desktop.keys",
+      "params": {
+        "keys": "ctrl+s",
+        "window": "Notepad"
+      }
+    },
+    {
+      "id": "n30",
+      "type": "desktop.open",
+      "params": {
+        "path": "C:\\Users\\Public\\Documents"
+      }
+    },
+    {
+      "id": "n30a",
+      "type": "desktop.launchApp",
+      "params": {
+        "path": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Notepad.lnk"
+      }
+    },
+    {
+      "id": "n31",
+      "type": "desktop.doubleClick",
+      "params": {
+        "target": "视频.mp4",
+        "window": "Explorer"
+      }
+    },
+    {
+      "id": "n32",
+      "type": "desktop.rightClick",
+      "params": {
+        "target": "视频.mp4",
+        "window": "Explorer"
+      }
+    },
+    {
+      "id": "n33",
+      "type": "desktop.scroll",
+      "params": {
+        "target": "文件列表",
+        "window": "Explorer",
+        "delta": -3
+      }
+    },
+    {
+      "id": "n34",
+      "type": "desktop.drag",
+      "params": {
+        "target": "视频.mp4",
+        "window": "Explorer",
+        "dx": 100,
+        "dy": 20
+      }
+    },
+    {
+      "id": "n35",
+      "type": "browser.hover",
+      "params": {
+        "target": "更多操作"
+      }
+    },
+    {
+      "id": "n36",
+      "type": "browser.pressKey",
+      "params": {
+        "key": "Enter",
+        "target": "搜索框"
+      }
+    },
+    {
+      "id": "n37",
+      "type": "browser.scroll",
+      "params": {
+        "delta": 600
+      }
+    },
+    {
+      "id": "n38",
+      "type": "browser.extractText",
+      "params": {
+        "target": "订单状态",
+        "output": "orderStatus"
+      }
+    },
+    {
+      "id": "n38a",
+      "type": "browser.attribute",
+      "params": {
+        "target": "下载附件",
+        "attribute": "href",
+        "output": "downloadUrl"
+      }
+    },
+    {
+      "id": "n38a2",
+      "type": "browser.evaluate",
+      "params": {
+        "script": "document.title",
+        "output": "pageTitle"
+      }
+    },
+    {
+      "id": "n38a3",
+      "type": "browser.waitResponse",
+      "params": {
+        "url": "/api/orders",
+        "status": 200,
+        "output": "ordersResponse"
+      }
+    },
+    {
+      "id": "n38a4",
+      "type": "browser.savePage",
+      "params": {
+        "path": "C:\\DingBanTongShi\\page.pdf",
+        "format": "pdf"
+      }
+    },
+    {
+      "id": "n38a5",
+      "type": "browser.assert",
+      "params": {
+        "target": "text=提交成功",
+        "kind": "exists"
+      }
+    },
+    {
+      "id": "n38a6",
+      "type": "desktop.assert",
+      "params": {
+        "target": "auto_id=okButton",
+        "kind": "enabled"
+      }
+    },
+    {
+      "id": "nm0",
+      "type": "mobile.tapAt",
+      "params": {
+        "x": 540,
+        "y": 1200
+      }
+    },
+    {
+      "id": "nm1",
+      "type": "mobile.launch",
+      "params": {
+        "packageName": "com.example.app"
+      }
+    },
+    {
+      "id": "nm2",
+      "type": "mobile.tap",
+      "params": {
+        "target": "text=登录"
+      }
+    },
+    {
+      "id": "nm3",
+      "type": "mobile.swipe",
+      "params": {
+        "fromX": 540,
+        "fromY": 1800,
+        "toX": 540,
+        "toY": 600,
+        "durationMs": 300
+      }
+    },
+    {
+      "id": "nm4",
+      "type": "mobile.input",
+      "params": {
+        "text": "hello"
+      }
+    },
+    {
+      "id": "nm5",
+      "type": "mobile.key",
+      "params": {
+        "key": "back"
+      }
+    },
+    {
+      "id": "nm6",
+      "type": "mobile.waitText",
+      "params": {
+        "text": "登录成功",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "nm7",
+      "type": "mobile.screenshot",
+      "params": {
+        "path": "C:/DingBanTongShi/mobile.png"
+      }
+    },
+    {
+      "id": "nm8",
+      "type": "mobile.stop",
+      "params": {
+        "packageName": "com.example.app"
+      }
+    },
+    {
+      "id": "nm9",
+      "type": "mobile.install",
+      "params": {
+        "apkPath": "C:/DingBanTongShi/demo.apk",
+        "reinstall": true
+      }
+    },
+    {
+      "id": "nm10",
+      "type": "mobile.uninstall",
+      "params": {
+        "packageName": "com.example.old"
+      }
+    },
+    {
+      "id": "nm11",
+      "type": "mobile.clearApp",
+      "params": {
+        "packageName": "com.example.app"
+      }
+    },
+    {
+      "id": "nm12",
+      "type": "mobile.pushFile",
+      "params": {
+        "localPath": "C:/DingBanTongShi/input.csv",
+        "remotePath": "/sdcard/Download/input.csv"
+      }
+    },
+    {
+      "id": "nm13",
+      "type": "mobile.pullFile",
+      "params": {
+        "remotePath": "/sdcard/Download/output.csv",
+        "localPath": "C:/DingBanTongShi/output.csv"
+      }
+    },
+    {
+      "id": "nm14",
+      "type": "mobile.longPress",
+      "params": {
+        "target": "text=订单",
+        "durationMs": 900
+      }
+    },
+    {
+      "id": "nm15",
+      "type": "mobile.doubleTap",
+      "params": {
+        "target": "text=商品图片"
+      }
+    },
+    {
+      "id": "nm16",
+      "type": "mobile.drag",
+      "params": {
+        "fromX": 300,
+        "fromY": 1600,
+        "toX": 300,
+        "toY": 600,
+        "durationMs": 500
+      }
+    },
+    {
+      "id": "nm17",
+      "type": "mobile.scrollTo",
+      "params": {
+        "target": "text=立即购买",
+        "direction": "up",
+        "maxSwipes": 5
+      }
+    },
+    {
+      "id": "nm18",
+      "type": "mobile.screenRecord",
+      "params": {
+        "seconds": 5,
+        "path": "C:/DingBanTongShi/mobile.mp4"
+      }
+    },
+    {
+      "id": "nm19",
+      "type": "mobile.notification",
+      "params": {
+        "action": "open"
+      }
+    },
+    {
+      "id": "nm20",
+      "type": "mobile.longPressAt",
+      "params": {
+        "x": 540,
+        "y": 1200,
+        "durationMs": 800
+      }
+    },
+    {
+      "id": "nm21",
+      "type": "mobile.doubleTapAt",
+      "params": {
+        "x": 540,
+        "y": 1200
+      }
+    },
+    {
+      "id": "nm22",
+      "type": "mobile.pinch",
+      "params": {
+        "x": 540,
+        "y": 1200,
+        "scale": 2,
+        "durationMs": 400
+      }
+    },
+    {
+      "id": "nm23",
+      "type": "mobile.openUrl",
+      "params": {
+        "url": "https://example.com/orders/1"
+      }
+    },
+    {
+      "id": "nm24",
+      "type": "mobile.shell",
+      "params": {
+        "command": "getprop ro.product.model",
+        "output": "model"
+      }
+    },
+    {
+      "id": "nm25",
+      "type": "mobile.currentApp",
+      "params": {
+        "output": "currentApp"
+      }
+    },
+    {
+      "id": "nm26",
+      "type": "mobile.notifications",
+      "params": {
+        "output": "notifications"
+      }
+    },
+    {
+      "id": "nm27",
+      "type": "mobile.clipboard",
+      "params": {
+        "action": "read",
+        "output": "clipboardText"
+      }
+    },
+    {
+      "id": "n38b",
+      "type": "browser.refresh",
+      "params": {
+        "timeoutMs": 30000
+      }
+    },
+    {
+      "id": "n39",
+      "type": "desktop.readText",
+      "params": {
+        "target": "control_type=Document;name=文本编辑器",
+        "window": "Notepad",
+        "output": "noteText"
+      }
+    },
+    {
+      "id": "n40",
+      "type": "logic.setVariable",
+      "params": {
+        "name": "orderTotal",
+        "value": "1000"
+      }
+    },
+    {
+      "id": "n41",
+      "type": "desktop.waitFor",
+      "params": {
+        "target": "control_type=Button;name=保存",
+        "window": "订单窗口",
+        "timeoutMs": 10000
+      }
+    },
+    {
+      "id": "n42",
+      "type": "desktop.clipboard",
+      "params": {
+        "action": "read",
+        "output": "clipboardText"
+      }
+    },
+    {
+      "id": "n43",
+      "type": "browser.waitLoad",
+      "params": {
+        "timeoutMs": 30000
+      }
+    },
+    {
+      "id": "n44",
+      "type": "browser.waitGone",
+      "params": {
+        "target": "加载中",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "n45",
+      "type": "browser.history",
+      "params": {
+        "action": "back",
+        "steps": 1
+      }
+    },
+    {
+      "id": "n46",
+      "type": "browser.waitUrl",
+      "params": {
+        "url": "/orders",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "n47",
+      "type": "logic.switch",
+      "params": {
+        "expression": "{{quantity}}",
+        "cases": ["1", "2"]
+      }
+    },
+    {
+      "id": "n48",
+      "type": "logic.try",
+      "params": {}
+    },
+    {
+      "id": "n49",
+      "type": "browser.newTab",
+      "params": {
+        "url": "https://example.com/new"
+      }
+    },
+    {
+      "id": "n50",
+      "type": "browser.switchTab",
+      "params": {
+        "target": "1",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "n51",
+      "type": "browser.closeTab",
+      "params": {
+        "target": "2"
+      }
+    },
+    {
+      "id": "n52",
+      "type": "browser.clickPopup",
+      "params": {
+        "target": "查看详情",
+        "timeoutMs": 10000
+      }
+    },
+    {
+      "id": "n53",
+      "type": "browser.switchFrame",
+      "params": {
+        "frame": "#frame"
+      }
+    },
+    {
+      "id": "n54",
+      "type": "browser.dialog",
+      "params": {
+        "action": "accept",
+        "promptText": "ok"
+      }
+    },
+    {
+      "id": "n55",
+      "type": "data.excel.append",
+      "params": {
+        "path": "append.xlsx",
+        "sheet": "Orders",
+        "values": "{{orders}}"
+      }
+    },
+    {
+      "id": "n60",
+      "type": "integration.http",
+      "params": {
+        "method": "POST",
+        "url": "https://api.example.com/orders",
+        "body": "{\"order\":\"A-1\"}",
+        "json": true,
+        "output": "httpResponse"
+      }
+    },
+    {
+      "id": "n61",
+      "type": "integration.email",
+      "params": {
+        "host": "smtp.example.com",
+        "port": 587,
+        "from": "bot@example.com",
+        "to": ["ops@example.com"],
+        "subject": "DingBanTongShi",
+        "body": "done"
+      }
+    },
+    {
+      "id": "n62",
+      "type": "integration.fileWatch",
+      "params": {
+        "path": "C:/DingBanTongShi/ready.txt",
+        "event": "exists",
+        "timeoutMs": 60000
+      }
+    },
+    {
+      "id": "n63",
+      "type": "integration.database",
+      "params": {
+        "driver": "sqlite",
+        "database": "data.db",
+        "query": "select 1",
+        "params": [],
+        "output": "dbRows"
+      }
+    },
+    {
+      "id": "n64",
+      "type": "integration.im",
+      "params": {
+        "provider": "wecom",
+        "webhook": "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=test",
+        "message": "done"
+      }
+    },
+    {
+      "id": "n65",
+      "type": "desktop.select",
+      "params": {
+        "target": "control_type=ComboBox;name=账期",
+        "value": "本月"
+      }
+    },
+    {
+      "id": "n66",
+      "type": "desktop.toggle",
+      "params": {
+        "target": "control_type=CheckBox;name=记住密码",
+        "checked": true
+      }
+    },
+    {
+      "id": "n67",
+      "type": "desktop.tree",
+      "params": {
+        "target": "control_type=TreeItem;name=订单",
+        "expanded": true
+      }
+    },
+    {
+      "id": "n68",
+      "type": "desktop.waitGone",
+      "params": {
+        "target": "control_type=Text;name=加载中",
+        "timeoutMs": 10000
+      }
+    },
+    {
+      "id": "n69",
+      "type": "desktop.hover",
+      "params": {
+        "target": "control_type=Button;name=更多"
+      }
+    },
+    {
+      "id": "n70",
+      "type": "desktop.screenshot",
+      "params": {
+        "path": "C:/DingBanTongShi/shot.png"
+      }
+    },
+    {
+      "id": "n71",
+      "type": "desktop.readTable",
+      "params": {
+        "target": "control_type=List;name=订单列表",
+        "output": "desktopTable"
+      }
+    },
+    {
+      "id": "n72",
+      "type": "desktop.listWindows",
+      "params": {
+        "output": "windows"
+      }
+    },
+    {
+      "id": "n73",
+      "type": "desktop.waitIdle",
+      "params": {
+        "stableMs": 1000,
+        "timeoutMs": 10000
+      }
+    },
+    {
+      "id": "n73a",
+      "type": "desktop.waitImage",
+      "params": {
+        "template": "C:/DingBanTongShi/templates/saved.png",
+        "state": "appear",
+        "timeoutMs": 10000,
+        "threshold": 0.9
+      }
+    },
+    {
+      "id": "n74",
+      "type": "desktop.fileDialog",
+      "params": {
+        "path": "C:/DingBanTongShi/invoice.pdf",
+        "mode": "open"
+      }
+    },
+    {
+      "id": "n75",
+      "type": "desktop.process",
+      "params": {
+        "action": "start",
+        "target": "notepad.exe",
+        "output": "processId"
+      }
+    },
+    {
+      "id": "n76",
+      "type": "desktop.clickText",
+      "params": {
+        "text": "提交订单"
+      }
+    },
+    {
+      "id": "n77",
+      "type": "desktop.listControls",
+      "params": {
+        "output": "controls",
+        "maxItems": 100
+      }
+    },
+    {
+      "id": "n78",
+      "type": "desktop.waitWindow",
+      "params": {
+        "title": "导出完成",
+        "state": "appears",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "n79",
+      "type": "desktop.moveMouse",
+      "params": {
+        "x": 800,
+        "y": 450
+      }
+    },
+    {
+      "id": "n80",
+      "type": "file.delete",
+      "params": {
+        "path": "C:/DingBanTongShi/temp.txt",
+        "recycle": true
+      }
+    },
+    {
+      "id": "n81",
+      "type": "file.mkdir",
+      "params": {
+        "path": "C:/DingBanTongShi/archive"
+      }
+    },
+    {
+      "id": "n82",
+      "type": "file.list",
+      "params": {
+        "path": "C:/DingBanTongShi/input",
+        "pattern": "*.xlsx",
+        "output": "fileList"
+      }
+    },
+    {
+      "id": "n83",
+      "type": "file.info",
+      "params": {
+        "path": "C:/DingBanTongShi/input/orders.xlsx",
+        "output": "fileInfo"
+      }
+    },
+    {
+      "id": "n84",
+      "type": "file.readText",
+      "params": {
+        "path": "C:/DingBanTongShi/input/note.txt",
+        "encoding": "auto",
+        "output": "fileText"
+      }
+    },
+    {
+      "id": "n85",
+      "type": "file.writeText",
+      "params": {
+        "path": "C:/DingBanTongShi/output/log.txt",
+        "text": "done",
+        "encoding": "utf-8"
+      }
+    },
+    {
+      "id": "n268",
+      "type": "file.convert",
+      "params": {
+        "tool": "libreoffice",
+        "input": "C:/DingBanTongShi/input/orders.docx",
+        "format": "pdf",
+        "outputDir": "C:/DingBanTongShi/output"
+      }
+    },
+    {
+      "id": "n86",
+      "type": "file.hash",
+      "params": {
+        "path": "C:/DingBanTongShi/input/orders.xlsx",
+        "algorithm": "sha256",
+        "output": "fileHash"
+      }
+    },
+    {
+      "id": "n87",
+      "type": "file.zip",
+      "params": {
+        "source": "C:/DingBanTongShi/output",
+        "destination": "C:/DingBanTongShi/output.zip",
+        "overwrite": true
+      }
+    },
+    {
+      "id": "n88",
+      "type": "file.unzip",
+      "params": {
+        "path": "C:/DingBanTongShi/output.zip",
+        "destination": "C:/DingBanTongShi/output-unzipped",
+        "overwrite": true
+      }
+    },
+    {
+      "id": "n89",
+      "type": "file.reveal",
+      "params": {
+        "path": "C:/DingBanTongShi/output.zip"
+      }
+    },
+    {
+      "id": "n90",
+      "type": "file.path",
+      "params": {
+        "path": "C:/DingBanTongShi/output/orders.xlsx",
+        "operation": "dirname",
+        "output": "pathResult"
+      }
+    },
+    {
+      "id": "n91",
+      "type": "integration.databaseExecute",
+      "params": {
+        "driver": "sqlite",
+        "database": "data.db",
+        "query": "update orders set status = ? where id = ?",
+        "params": ["done", "A-1"],
+        "output": "dbAffected"
+      }
+    },
+    {
+      "id": "n92",
+      "type": "human.confirm",
+      "params": {
+        "prompt": "请确认订单金额和客户名称无误后继续。",
+        "timeoutMs": 300000
+      }
+    },
+    {
+      "id": "n93",
+      "type": "human.input",
+      "params": {
+        "prompt": "请输入本次对账的备注。",
+        "defaultValue": "无差异",
+        "output": "humanInput",
+        "timeoutMs": 300000
+      }
+    },
+    {
+      "id": "n94",
+      "type": "human.wait",
+      "params": {
+        "prompt": "请完成 U 盾验证后点击“我已处理完成”。",
+        "timeoutMs": 1800000
+      }
+    },
+    {
+      "id": "n95",
+      "type": "human.raise",
+      "params": {
+        "message": "发票金额与订单金额不一致。",
+        "code": "AMOUNT_MISMATCH"
+      }
+    },
+    {
+      "id": "n96",
+      "type": "integration.sftpUpload",
+      "params": {
+        "connection": "sftp://user:password@example.com:22/upload",
+        "localPath": "C:\\DingBanTongShi\\订单.xlsx",
+        "remotePath": "orders/订单.xlsx",
+        "overwrite": true
+      }
+    },
+    {
+      "id": "n97",
+      "type": "integration.sftpDownload",
+      "params": {
+        "connection": "sftp://user:password@example.com:22/upload",
+        "remotePath": "reports/订单.xlsx",
+        "localPath": "C:\\DingBanTongShi\\下载\\订单.xlsx",
+        "overwrite": true
+      }
+    },
+    {
+      "id": "n98",
+      "type": "integration.sftpList",
+      "params": {
+        "connection": "sftp://user:password@example.com:22/upload",
+        "remotePath": "reports",
+        "output": "sftpFiles",
+        "maxEntries": 200
+      }
+    },
+    {
+      "id": "n99",
+      "type": "integration.sftpDelete",
+      "params": {
+        "connection": "sftp://user:password@example.com:22/upload",
+        "remotePath": "reports/旧订单.xlsx",
+        "recursive": false
+      }
+    },
+    {
+      "id": "n100",
+      "type": "integration.cloudUpload",
+      "params": {
+        "connection": "s3://ACCESS:SECRET@bucket/prefix?endpoint=https%3A%2F%2Fminio.example.com",
+        "localPath": "C:\\DingBanTongShi\\订单.xlsx",
+        "remotePath": "orders/",
+        "overwrite": true
+      }
+    },
+    {
+      "id": "n101",
+      "type": "integration.cloudDownload",
+      "params": {
+        "connection": "webdavs://user:password@dav.example.com/base",
+        "remotePath": "reports/订单.xlsx",
+        "localPath": "C:\\DingBanTongShi\\下载\\订单.xlsx",
+        "overwrite": true
+      }
+    },
+    {
+      "id": "n102",
+      "type": "integration.cloudList",
+      "params": {
+        "connection": "s3://ACCESS:SECRET@bucket/prefix?endpoint=https%3A%2F%2Fminio.example.com",
+        "remotePath": "orders",
+        "output": "cloudFiles",
+        "maxEntries": 200
+      }
+    },
+    {
+      "id": "n103",
+      "type": "integration.cloudDelete",
+      "params": {
+        "connection": "webdavs://user:password@dav.example.com/base",
+        "remotePath": "reports/旧订单.xlsx",
+        "recursive": false
+      }
+    },
+    {
+      "id": "n104",
+      "type": "integration.sms",
+      "params": {
+        "connection": "aliyun://AccessKeyId:AccessKeySecret@cn-hangzhou",
+        "phoneNumbers": ["13800138000"],
+        "signName": "DingBanTongShi",
+        "templateCode": "SMS_123456",
+        "templateParams": {
+          "code": "123456"
+        },
+        "output": "smsResult"
+      }
+    },
+    {
+      "id": "n105",
+      "type": "data.qr.generate",
+      "params": {
+        "text": "https://example.com/order/A-1",
+        "path": "C:\\DingBanTongShi\\二维码.png",
+        "size": 512,
+        "errorCorrection": "M",
+        "overwrite": true
+      }
+    },
+    {
+      "id": "n106",
+      "type": "data.qr.decode",
+      "params": {
+        "path": "C:\\DingBanTongShi\\二维码.png",
+        "allowEmpty": false,
+        "maxResults": 50,
+        "output": "qrCodes"
+      }
+    },
+    {
+      "id": "n107",
+      "type": "integration.voice",
+      "params": {
+        "connection": "aliyun://AccessKeyId:AccessKeySecret@cn-hangzhou",
+        "phoneNumbers": ["13800138000"],
+        "templateCode": "TTS_123456",
+        "templateParams": {
+          "code": "123456"
+        },
+        "playTimes": 1,
+        "output": "voiceResult"
+      }
+    },
+    {
+      "id": "n108",
+      "type": "integration.ftpUpload",
+      "params": {
+        "connection": "ftp://user:password@example.com:21/upload",
+        "localPath": "C:\\DingBanTongShi\\订单.xlsx",
+        "remotePath": "orders/订单.xlsx",
+        "overwrite": true
+      }
+    },
+    {
+      "id": "n109",
+      "type": "integration.ftpDownload",
+      "params": {
+        "connection": "ftp://user:password@example.com:21/upload",
+        "remotePath": "reports/订单.xlsx",
+        "localPath": "C:\\DingBanTongShi\\下载\\订单.xlsx",
+        "overwrite": true
+      }
+    },
+    {
+      "id": "n110",
+      "type": "integration.ftpList",
+      "params": {
+        "connection": "ftp://user:password@example.com:21/upload",
+        "remotePath": "reports",
+        "output": "ftpFiles",
+        "maxEntries": 200
+      }
+    },
+    {
+      "id": "n111",
+      "type": "integration.ftpDelete",
+      "params": {
+        "connection": "ftp://user:password@example.com:21/upload",
+        "remotePath": "reports/旧订单.xlsx",
+        "recursive": false
+      }
+    },
+    {
+      "id": "n112",
+      "type": "logic.subflow",
+      "params": {
+        "workflowId": "sample-child",
+        "inputs": {
+          "orderId": "A-1"
+        },
+        "outputs": ["result"]
+      }
+    },
+    {
+      "id": "n113",
+      "type": "logic.stop",
+      "params": {
+        "message": "示例流程结束"
+      }
+    },
+    {
+      "id": "n114",
+      "type": "logic.while",
+      "params": {
+        "condition": "false",
+        "maxIterations": 1
+      },
+      "body": ["n115", "n116"]
+    },
+    {
+      "id": "n115",
+      "type": "logic.break",
+      "params": {}
+    },
+    {
+      "id": "n116",
+      "type": "logic.continue",
+      "params": {}
+    },
+    {
+      "id": "n117",
+      "type": "logic.string",
+      "params": {
+        "value": "Hello World",
+        "operation": "replace",
+        "find": "World",
+        "replace": "DingBanTongShi",
+        "output": "textResult"
+      }
+    },
+    {
+      "id": "n118",
+      "type": "logic.number",
+      "params": {
+        "value": "123.456",
+        "operation": "round",
+        "digits": 2,
+        "output": "numberResult"
+      }
+    },
+    {
+      "id": "n119",
+      "type": "logic.date",
+      "params": {
+        "value": "2026-12-08",
+        "operation": "addDays",
+        "amount": 7,
+        "format": "YYYY-MM-DD",
+        "output": "dateResult"
+      }
+    },
+    {
+      "id": "n120",
+      "type": "logic.jsonGet",
+      "params": {
+        "json": "{\"id\":42}",
+        "path": "id",
+        "output": "jsonValue"
+      }
+    },
+    {
+      "id": "n121",
+      "type": "data.xmlGet",
+      "params": {
+        "source": "<root><id>42</id></root>",
+        "path": "root/id",
+        "output": "xmlValue"
+      }
+    },
+    {
+      "id": "n122",
+      "type": "browser.rightClick",
+      "params": {
+        "target": "#menu"
+      }
+    },
+    {
+      "id": "n123",
+      "type": "browser.drag",
+      "params": {
+        "source": "#source",
+        "target": "#target"
+      }
+    },
+    {
+      "id": "n124",
+      "type": "browser.screenshot",
+      "params": {
+        "path": "C:\\DingBanTongShi\\页面.png",
+        "fullPage": false
+      }
+    },
+    {
+      "id": "n125",
+      "type": "browser.fillDate",
+      "params": {
+        "target": "#date",
+        "value": "2026-12-08"
+      }
+    },
+    {
+      "id": "n126",
+      "type": "browser.cookie",
+      "params": {
+        "action": "get",
+        "output": "cookies"
+      }
+    },
+    {
+      "id": "n127",
+      "type": "browser.storage",
+      "params": {
+        "action": "get",
+        "scope": "local",
+        "key": "token",
+        "output": "storageValue"
+      }
+    },
+    {
+      "id": "n127a",
+      "type": "browser.route",
+      "params": {
+        "url": "**/api/orders*",
+        "action": "mock",
+        "status": 200,
+        "body": "{\"ok\":true}",
+        "contentType": "application/json"
+      }
+    },
+    {
+      "id": "n127b",
+      "type": "browser.clearRoutes"
+    },
+    {
+      "id": "n127c",
+      "type": "browser.waitDownload",
+      "params": {
+        "path": "C:/DingBanTongShi/download.csv",
+        "target": "text=导出"
+      }
+    },
+    {
+      "id": "n127d",
+      "type": "browser.modifyRequest",
+      "params": {
+        "url": "**/api/orders*",
+        "method": "POST",
+        "headers": "{\"X-DingBanTongShi\":\"1\"}",
+        "body": "{\"page\":1}",
+        "priority": 10
+      }
+    },
+    {
+      "id": "n127e",
+      "type": "browser.exportHar",
+      "params": {
+        "path": "C:/DingBanTongShi/network.har"
+      }
+    },
+    {
+      "id": "n127f",
+      "type": "browser.trace",
+      "params": {
+        "action": "start"
+      }
+    },
+    {
+      "id": "n127g",
+      "type": "browser.trace",
+      "params": {
+        "action": "stop",
+        "path": "C:/DingBanTongShi/trace.zip"
+      }
+    },
+    {
+      "id": "n127h",
+      "type": "browser.permissions",
+      "params": {
+        "action": "grant",
+        "permissions": ["geolocation", "notifications"],
+        "origin": "https://example.com"
+      }
+    },
+    {
+      "id": "n127i",
+      "type": "browser.geolocation",
+      "params": {
+        "latitude": 31.2304,
+        "longitude": 121.4737,
+        "accuracy": 20
+      }
+    },
+    {
+      "id": "n127j",
+      "type": "browser.waitWebSocket",
+      "params": {
+        "url": "wss://example.com",
+        "direction": "received",
+        "timeoutMs": 15000,
+        "output": "frame"
+      }
+    },
+    {
+      "id": "n127k",
+      "type": "browser.clientCert",
+      "params": {
+        "origin": "https://example.com",
+        "certPath": "C:/DingBanTongShi/client.crt",
+        "keyPath": "C:/DingBanTongShi/client.key"
+      }
+    },
+    {
+      "id": "n128",
+      "type": "data.excel.create",
+      "params": {
+        "path": "C:\\DingBanTongShi\\报表.xlsx",
+        "sheets": {
+          "Orders": "{{orders}}",
+          "Summary": "{{orders}}"
+        }
+      }
+    },
+    {
+      "id": "n131",
+      "type": "data.excel.format",
+      "params": {
+        "path": "C:\\DingBanTongShi\\报表.xlsx",
+        "sheet": "Orders",
+        "range": "A1:B1",
+        "numberFormat": "@",
+        "bold": true
+      }
+    },
+    {
+      "id": "n131b",
+      "type": "data.excel.template",
+      "params": {
+        "templatePath": "C:\\DingBanTongShi\\模板.xlsx",
+        "templateSheet": "Header",
+        "templateRange": "A1:B1",
+        "path": "C:\\DingBanTongShi\\报表.xlsx",
+        "sheet": "Orders",
+        "range": "A1:B20",
+        "includeValues": false,
+        "copyLayout": true
+      }
+    },
+    {
+      "id": "n132",
+      "type": "data.csv.append",
+      "params": {
+        "path": "C:\\DingBanTongShi\\报表.csv",
+        "values": "{{orders}}",
+        "encoding": "utf-8"
+      }
+    },
+    {
+      "id": "n134",
+      "type": "data.table",
+      "params": {
+        "rows": "{{orders}}",
+        "operation": "dedupe",
+        "columnIndex": 0,
+        "output": "tableResult"
+      }
+    },
+    {
+      "id": "n138",
+      "type": "integration.emailRead",
+      "params": {
+        "connection": "imaps://user:password@imap.example.com:993/INBOX",
+        "limit": 10,
+        "unreadOnly": true,
+        "output": "emails"
+      }
+    },
+    {
+      "id": "n139",
+      "type": "ai.chat",
+      "params": {
+        "prompt": "请用一句话总结下载目录：{{downloadDir}}",
+        "output": "aiSummary"
+      }
+    },
+    {
+      "id": "n140",
+      "type": "ai.extract",
+      "params": {
+        "text": "{{downloadDir}}",
+        "fields": "订单号, 金额",
+        "output": "aiFields"
+      }
+    },
+    {
+      "id": "n141",
+      "type": "code.javascript",
+      "params": {
+        "code": "return { dir: variables.downloadDir };",
+        "output": "jsResult"
+      }
+    },
+    {
+      "id": "n142",
+      "type": "code.powershell",
+      "params": {
+        "code": "$result = @{ ok = $true }",
+        "output": "psResult"
+      }
+    },
+    {
+      "id": "n143",
+      "type": "code.python",
+      "params": {
+        "code": "return {\"ok\": True}",
+        "output": "pyResult"
+      }
+    },
+    {
+      "id": "n150",
+      "type": "data.redis",
+      "params": {
+        "url": "redis://127.0.0.1:6379/0",
+        "command": "GET",
+        "args": ["demo"],
+        "output": "redisResult"
+      }
+    },
+    {
+      "id": "n151",
+      "type": "data.mongo",
+      "params": {
+        "url": "mongodb://127.0.0.1:27017",
+        "database": "demo",
+        "collection": "items",
+        "operation": "find",
+        "payload": {
+          "filter": {}
+        },
+        "limit": 10,
+        "output": "mongoResult"
+      }
+    },
+    {
+      "id": "n144",
+      "type": "code.pluginAction",
+      "params": {
+        "pluginId": "acme.test-plugin",
+        "actionId": "echo",
+        "input": "{\"value\":1}",
+        "output": "pluginResult"
+      }
+    },
+    {
+      "id": "n152",
+      "type": "integration.connector",
+      "params": {
+        "connectorId": "acme.crm",
+        "operationId": "listContacts",
+        "input": "{\"limit\":2}",
+        "output": "connectorResult"
+      }
+    },
+    {
+      "id": "n153",
+      "type": "logic.wait",
+      "params": {
+        "ms": 1000
+      }
+    },
+    {
+      "id": "n154",
+      "type": "browser.close",
+      "params": {}
+    },
+    {
+      "id": "n155",
+      "type": "ocr.recognizeText",
+      "params": {
+        "path": "C:/DingBanTongShi/screenshots/screen.png",
+        "output": "ocrText"
+      }
+    },
+    {
+      "id": "n156",
+      "type": "ocr.matchImage",
+      "params": {
+        "imagePath": "C:/DingBanTongShi/screenshots/screen.png",
+        "templatePath": "C:/DingBanTongShi/elements/button.png",
+        "threshold": 0.85,
+        "output": "imageMatch"
+      }
+    },
+    {
+      "id": "n157",
+      "type": "browser.clickImage",
+      "params": {
+        "path": "C:/DingBanTongShi/elements/button.png",
+        "threshold": 0.85
+      }
+    },
+    {
+      "id": "n158",
+      "type": "desktop.clickImage",
+      "params": {
+        "path": "C:/DingBanTongShi/elements/button.png",
+        "window": "Notepad"
+      }
+    },
+    {
+      "id": "n159",
+      "type": "mobile.tapImage",
+      "params": {
+        "path": "C:/DingBanTongShi/elements/button.png",
+        "device": "emulator-5554"
+      }
+    },
+    {
+      "id": "n160",
+      "type": "browser.clickAt",
+      "params": {
+        "x": 320,
+        "y": 240,
+        "button": "left"
+      }
+    },
+    {
+      "id": "n161",
+      "type": "mobile.assert",
+      "params": {
+        "target": "text=登录",
+        "kind": "exists",
+        "timeoutMs": 10000
+      }
+    },
+    {
+      "id": "n162",
+      "type": "mobile.hierarchy",
+      "params": {
+        "path": "C:/DingBanTongShi/hierarchy.json",
+        "output": "mobileHierarchy"
+      }
+    },
+    {
+      "id": "n163",
+      "type": "mobile.permission",
+      "params": {
+        "action": "list",
+        "packageName": "com.example.app",
+        "output": "mobilePermissions"
+      }
+    },
+    {
+      "id": "n164",
+      "type": "mobile.openSettings",
+      "params": {
+        "page": "wifi"
+      }
+    },
+    {
+      "id": "n165",
+      "type": "logic.assert",
+      "params": {
+        "condition": "{{quantity}} > 0",
+        "message": "quantity is not positive"
+      }
+    },
+    {
+      "id": "n166",
+      "type": "logic.throw",
+      "params": {
+        "message": "customer disabled",
+        "code": "CUSTOMER_DISABLED"
+      }
+    },
+    {
+      "id": "n167",
+      "type": "logic.parallel",
+      "params": {
+        "workflows": ["sample-child-a", "sample-child-b"],
+        "inputs": { "date": "2026-12-12" },
+        "failFast": true,
+        "output": "parallelResults"
+      }
+    },
+    {
+      "id": "n168",
+      "type": "logic.retry",
+      "params": {
+        "workflowId": "sample-child-a",
+        "attempts": 3,
+        "delayMs": 1000,
+        "outputs": ["result"]
+      }
+    },
+    {
+      "id": "n169",
+      "type": "logic.json",
+      "params": {
+        "text": "{\"name\":\"demo\"}",
+        "operation": "get",
+        "path": "name",
+        "output": "jsonResult"
+      }
+    },
+    {
+      "id": "n170",
+      "type": "logic.array",
+      "params": {
+        "value": "[\"a\",\"b\"]",
+        "operation": "append",
+        "item": "\"c\"",
+        "output": "arrayResult"
+      }
+    },
+    {
+      "id": "n171",
+      "type": "logic.waitUntil",
+      "params": {
+        "condition": "{{quantity}} > 0",
+        "timeoutMs": 30000,
+        "intervalMs": 500
+      }
+    },
+    {
+      "id": "n172",
+      "type": "file.search",
+      "params": {
+        "path": "C:/DingBanTongShi",
+        "pattern": "*.log",
+        "content": "ERROR",
+        "output": "fileMatches"
+      }
+    },
+    {
+      "id": "n173",
+      "type": "browser.listTabs",
+      "params": { "output": "browserTabs" }
+    },
+    {
+      "id": "n174",
+      "type": "browser.consoleLogs",
+      "params": {
+        "types": "error, warning",
+        "clear": true,
+        "limit": 200,
+        "output": "consoleLogs"
+      }
+    },
+    {
+      "id": "n175",
+      "type": "browser.clipboard",
+      "params": { "action": "read", "output": "clipboardText" }
+    },
+    {
+      "id": "n176",
+      "type": "browser.viewport",
+      "params": { "width": 390, "height": 844 }
+    },
+    {
+      "id": "n177",
+      "type": "browser.userAgent",
+      "params": { "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) DingBanTongShi/1.0" }
+    },
+    {
+      "id": "n178",
+      "type": "browser.httpAuth",
+      "params": { "username": "admin", "password": "secret" }
+    },
+    {
+      "id": "n179",
+      "type": "mobile.notificationClick",
+      "params": {
+        "text": "Order",
+        "close": true,
+        "timeoutMs": 5000,
+        "output": "tappedNotification"
+      }
+    },
+    {
+      "id": "n180",
+      "type": "mobile.emulator",
+      "params": {
+        "action": "list",
+        "output": "emulators"
+      }
+    },
+    {
+      "id": "n181",
+      "type": "mobile.webviewDebug",
+      "params": {
+        "port": 9222,
+        "packageName": "com.example.app",
+        "output": "webviewDebug"
+      }
+    },
+    {
+      "id": "n181b",
+      "type": "mobile.systemDialog",
+      "params": {
+        "action": "accept",
+        "timeoutMs": 5000
+      }
+    },
+    {
+      "id": "n182",
+      "type": "integration.ssh",
+      "params": {
+        "connection": "ssh://user:pass@127.0.0.1:22",
+        "command": "uptime",
+        "timeoutMs": 30000,
+        "output": "sshResult"
+      }
+    },
+    {
+      "id": "n183",
+      "type": "integration.databaseTransaction",
+      "params": {
+        "driver": "sqlite",
+        "database": "C:/DingBanTongShi/data.db",
+        "statements": [
+          { "query": "UPDATE orders SET status='done' WHERE id=1" },
+          { "query": "INSERT INTO audit(action) VALUES ('done')" }
+        ],
+        "output": "transactionResult"
+      }
+    },
+    {
+      "id": "n184",
+      "type": "integration.mq",
+      "params": {
+        "protocol": "mqtt",
+        "action": "publish",
+        "url": "mqtt://127.0.0.1:1883",
+        "topic": "orders.created",
+        "message": "{\"orderId\":\"A-1\"}",
+        "qos": 0,
+        "timeoutMs": 15000,
+        "output": "mqResult"
+      }
+    },
+    {
+      "id": "n185",
+      "type": "integration.webhookWait",
+      "params": {
+        "port": 8787,
+        "path": "/webhook",
+        "method": "POST",
+        "timeoutMs": 60000,
+        "responseStatus": 200,
+        "responseBody": "ok",
+        "output": "webhookRequest"
+      }
+    },
+    {
+      "id": "n186",
+      "type": "mobile.appList",
+      "params": {
+        "includeSystem": false,
+        "output": "apps"
+      }
+    },
+    {
+      "id": "n187",
+      "type": "mobile.appInfo",
+      "params": {
+        "packageName": "com.example.app",
+        "output": "appInfo"
+      }
+    },
+    {
+      "id": "n188",
+      "type": "mobile.startActivity",
+      "params": {
+        "action": "android.intent.action.VIEW",
+        "component": "com.example.app/.MainActivity",
+        "data": "https://example.com",
+        "extras": { "order": "A-1" }
+      }
+    },
+    {
+      "id": "n189",
+      "type": "mobile.rotate",
+      "params": {
+        "rotation": 1
+      }
+    },
+    {
+      "id": "n190",
+      "type": "mobile.deviceState",
+      "params": {
+        "output": "deviceState"
+      }
+    },
+    {
+      "id": "n191",
+      "type": "mobile.network",
+      "params": {
+        "action": "status",
+        "output": "networkState"
+      }
+    },
+    {
+      "id": "n192",
+      "type": "mobile.brightness",
+      "params": {
+        "action": "set",
+        "value": 128,
+        "output": "brightness"
+      }
+    },
+    {
+      "id": "n193",
+      "type": "mobile.screen",
+      "params": {
+        "action": "unlock",
+        "output": "screenState"
+      }
+    },
+    {
+      "id": "n194",
+      "type": "desktop.clickAt",
+      "params": {
+        "x": 320,
+        "y": 240,
+        "button": "left"
+      }
+    },
+    {
+      "id": "n195",
+      "type": "desktop.screenInfo",
+      "params": {
+        "output": "screenInfo"
+      }
+    },
+    {
+      "id": "n195b",
+      "type": "desktop.tray",
+      "params": {
+        "action": "list",
+        "output": "trayIcons"
+      }
+    },
+    {
+      "id": "n196",
+      "type": "desktop.windowInfo",
+      "params": {
+        "window": "Notepad",
+        "output": "windowInfo"
+      }
+    },
+    {
+      "id": "n197",
+      "type": "browser.performance",
+      "params": { "output": "performance" }
+    },
+    {
+      "id": "n198",
+      "type": "browser.accessibility",
+      "params": {
+        "root": "#app",
+        "output": "accessibilitySnapshot"
+      }
+    },
+    {
+      "id": "n199",
+      "type": "browser.waitForFunction",
+      "params": {
+        "script": "document.readyState === 'complete'",
+        "timeoutMs": 30000,
+        "pollingMs": 200,
+        "output": "waitResult"
+      }
+    },
+    {
+      "id": "n200",
+      "type": "browser.window",
+      "params": {
+        "action": "info",
+        "output": "browserWindow"
+      }
+    },
+    {
+      "id": "n201",
+      "type": "desktop.system",
+      "params": {
+        "action": "volumeUp",
+        "times": 2
+      }
+    },
+    {
+      "id": "n202",
+      "type": "mobile.phone",
+      "params": {
+        "action": "sms",
+        "number": "10086",
+        "text": "hello"
+      }
+    },
+    {
+      "id": "n203",
+      "type": "mobile.networkInfo",
+      "params": { "output": "networkInfo" }
+    },
+    {
+      "id": "n204",
+      "type": "mobile.performance",
+      "params": {
+        "packageName": "com.android.settings",
+        "output": "mobilePerformance"
+      }
+    },
+    {
+      "id": "n205",
+      "type": "mobile.notificationSend",
+      "params": {
+        "title": "DingBanTongShi",
+        "text": "smoke test",
+        "tag": "dingbantongshi"
+      }
+    },
+    {
+      "id": "n206",
+      "type": "mobile.wireless",
+      "params": {
+        "action": "connect",
+        "address": "127.0.0.1:5555",
+        "output": "wirelessResult"
+      }
+    },
+    {
+      "id": "n207",
+      "type": "ocr.readFields",
+      "params": {
+        "path": "C:/DingBanTongShi/screenshots/receipt.png",
+        "output": "ocrFields"
+      }
+    },
+    {
+      "id": "n208",
+      "type": "mobile.unlock",
+      "params": {
+        "code": "1234"
+      }
+    },
+    {
+      "id": "n209",
+      "type": "mobile.contacts",
+      "params": {
+        "limit": 200,
+        "output": "contacts"
+      }
+    },
+    {
+      "id": "n210",
+      "type": "file.compareImages",
+      "params": {
+        "actual": "C:/DingBanTongShi/shots/current.png",
+        "baseline": "C:/DingBanTongShi/baselines/home.png",
+        "threshold": 0.01,
+        "diffPath": "C:/DingBanTongShi/shots/diff.png",
+        "output": "imageComparison"
+      }
+    },
+    {
+      "id": "n211",
+      "type": "desktop.environment",
+      "params": {
+        "output": "environment"
+      }
+    },
+    {
+      "id": "n212",
+      "type": "desktop.service",
+      "params": {
+        "action": "list",
+        "filter": "spool",
+        "output": "services"
+      }
+    },
+    {
+      "id": "n213",
+      "type": "mobile.location",
+      "params": {
+        "action": "set",
+        "latitude": 31.2304,
+        "longitude": 121.4737,
+        "accuracy": 5
+      }
+    },
+    {
+      "id": "n214",
+      "type": "browser.cdp",
+      "params": {
+        "method": "Runtime.evaluate",
+        "params": {
+          "expression": "document.title",
+          "returnByValue": true
+        },
+        "output": "cdpResult"
+      }
+    },
+    {
+      "id": "n215",
+      "type": "desktop.registry",
+      "params": {
+        "action": "read",
+        "hive": "HKCU",
+        "key": "Software\\DingBanTongShi",
+        "name": "Version",
+        "output": "registryResult"
+      }
+    },
+    {
+      "id": "n216",
+      "type": "desktop.scheduledTask",
+      "params": {
+        "action": "list",
+        "filter": "DingBanTongShi",
+        "output": "scheduledTasks"
+      }
+    },
+    {
+      "id": "n217",
+      "type": "mobile.calendar",
+      "params": {
+        "limit": 200,
+        "output": "calendarEvents"
+      }
+    },
+    {
+      "id": "n218",
+      "type": "desktop.power",
+      "params": {
+        "action": "abort",
+        "output": "powerResult"
+      }
+    },
+    {
+      "id": "n219",
+      "type": "integration.emailAttachments",
+      "params": {
+        "connection": "imaps://user:pass@imap.example.com:993/INBOX",
+        "saveTo": "C:/DingBanTongShi/attachments",
+        "subjectFilter": "statement",
+        "limit": 10,
+        "output": "attachments"
+      }
+    },
+    {
+      "id": "n220",
+      "type": "human.rescue",
+      "params": {
+        "prompt": "请完成短信验证后继续",
+        "title": "需要短信验证",
+        "mode": "wait",
+        "source": "browser",
+        "screenshot": true,
+        "timeoutMs": 1800000
+      }
+    },
+    {
+      "id": "n221",
+      "type": "data.join",
+      "params": {
+        "left": [["A-1", "100"]],
+        "right": [["A-1", "paid"]],
+        "leftKey": 0,
+        "rightKey": 0,
+        "joinType": "left",
+        "output": "joined"
+      }
+    },
+    {
+      "id": "n222",
+      "type": "data.lookup",
+      "params": {
+        "table": [["A-1", "100"]],
+        "lookupTable": [["A-1", "East"]],
+        "keyColumn": 0,
+        "lookupKeyColumn": 0,
+        "valueColumn": 1,
+        "output": "looked"
+      }
+    },
+    {
+      "id": "n223",
+      "type": "data.group",
+      "params": {
+        "table": [["East", "100"]],
+        "groupColumn": 0,
+        "valueColumn": 1,
+        "aggregate": "sum",
+        "output": "grouped"
+      }
+    },
+    {
+      "id": "n224",
+      "type": "data.filter",
+      "params": {
+        "table": [["A-1", "100"]],
+        "columnIndex": 1,
+        "compare": "gt",
+        "value": "50",
+        "output": "filtered"
+      }
+    },
+    {
+      "id": "n225",
+      "type": "data.sort",
+      "params": {
+        "table": [["A-1", "100"]],
+        "columnIndex": 1,
+        "descending": false,
+        "output": "sorted"
+      }
+    },
+    {
+      "id": "n226",
+      "type": "data.merge",
+      "params": {
+        "table": [["A-1"]],
+        "otherTable": [["A-2"]],
+        "output": "merged"
+      }
+    },
+    {
+      "id": "n227",
+      "type": "data.deleteRows",
+      "params": {
+        "table": [["A-1"], ["A-2"]],
+        "startRow": 2,
+        "count": 1,
+        "output": "remaining"
+      }
+    },
+    {
+      "id": "n228",
+      "type": "data.updateCell",
+      "params": {
+        "table": [["A-1"], ["A-2"]],
+        "row": 2,
+        "columnIndex": 0,
+        "value": "A-9",
+        "output": "updated"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "from": "n5",
+      "to": "n6"
+    },
+    {
+      "from": "n6",
+      "to": "n7"
+    },
+    {
+      "from": "n7",
+      "to": "n8"
+    },
+    {
+      "from": "n8",
+      "to": "n9"
+    },
+    {
+      "from": "n9",
+      "to": "n10"
+    },
+    {
+      "from": "n10",
+      "to": "n11"
+    },
+    {
+      "from": "n11",
+      "to": "n12"
+    },
+    {
+      "from": "n12",
+      "to": "n13"
+    },
+    {
+      "from": "n13",
+      "to": "n14"
+    },
+    {
+      "from": "n16",
+      "to": "n17"
+    },
+    {
+      "from": "n17",
+      "to": "n18"
+    },
+    {
+      "from": "n18",
+      "to": "n19"
+    },
+    {
+      "from": "n19",
+      "to": "n20"
+    },
+    {
+      "from": "n20",
+      "to": "n21"
+    },
+    {
+      "from": "n21",
+      "to": "n22"
+    },
+    {
+      "from": "n22",
+      "to": "n23"
+    },
+    {
+      "from": "n28",
+      "to": "n29"
+    },
+    {
+      "from": "n29",
+      "to": "n30"
+    },
+    {
+      "from": "n30",
+      "to": "n31"
+    },
+    {
+      "from": "n31",
+      "to": "n32"
+    },
+    {
+      "from": "n32",
+      "to": "n33"
+    },
+    {
+      "from": "n33",
+      "to": "n34"
+    },
+    {
+      "from": "n34",
+      "to": "n35"
+    },
+    {
+      "from": "n35",
+      "to": "n36"
+    },
+    {
+      "from": "n36",
+      "to": "n37"
+    },
+    {
+      "from": "n37",
+      "to": "n38"
+    },
+    {
+      "from": "n38",
+      "to": "n39"
+    },
+    {
+      "from": "n39",
+      "to": "n40"
+    },
+    {
+      "from": "n40",
+      "to": "n41"
+    },
+    {
+      "from": "n41",
+      "to": "n42"
+    },
+    {
+      "from": "n42",
+      "to": "n43"
+    },
+    {
+      "from": "n43",
+      "to": "n44"
+    },
+    {
+      "from": "n44",
+      "to": "n45"
+    },
+    {
+      "from": "n45",
+      "to": "n46"
+    },
+    {
+      "from": "n46",
+      "to": "n47"
+    },
+    {
+      "from": "n47",
+      "to": "n48"
+    },
+    {
+      "from": "n48",
+      "to": "n49"
+    },
+    {
+      "from": "n49",
+      "to": "n50"
+    },
+    {
+      "from": "n50",
+      "to": "n51"
+    },
+    {
+      "from": "n51",
+      "to": "n52"
+    },
+    {
+      "from": "n52",
+      "to": "n53"
+    },
+    {
+      "from": "n53",
+      "to": "n54"
+    },
+    {
+      "from": "n54",
+      "to": "n55"
+    },
+    {
+      "from": "n55",
+      "to": "n60"
+    },
+    {
+      "from": "n60",
+      "to": "n61"
+    },
+    {
+      "from": "n61",
+      "to": "n62"
+    },
+    {
+      "from": "n62",
+      "to": "n63"
+    },
+    {
+      "from": "n63",
+      "to": "n64"
+    },
+    {
+      "from": "n64",
+      "to": "n65"
+    },
+    {
+      "from": "n65",
+      "to": "n66"
+    },
+    {
+      "from": "n66",
+      "to": "n67"
+    },
+    {
+      "from": "n67",
+      "to": "n68"
+    },
+    {
+      "from": "n68",
+      "to": "n69"
+    },
+    {
+      "from": "n69",
+      "to": "n70"
+    },
+    {
+      "from": "n70",
+      "to": "n71"
+    },
+    {
+      "from": "n71",
+      "to": "n72"
+    },
+    {
+      "from": "n72",
+      "to": "n73"
+    },
+    {
+      "from": "n73",
+      "to": "n74"
+    },
+    {
+      "from": "n74",
+      "to": "n75"
+    },
+    {
+      "from": "n75",
+      "to": "n76"
+    },
+    {
+      "from": "n76",
+      "to": "n77"
+    },
+    {
+      "from": "n77",
+      "to": "n78"
+    },
+    {
+      "from": "n78",
+      "to": "n79"
+    },
+    {
+      "from": "n79",
+      "to": "n80"
+    },
+    {
+      "from": "n80",
+      "to": "n81"
+    },
+    {
+      "from": "n81",
+      "to": "n82"
+    },
+    {
+      "from": "n82",
+      "to": "n83"
+    },
+    {
+      "from": "n83",
+      "to": "n84"
+    },
+    {
+      "from": "n84",
+      "to": "n85"
+    },
+    {
+      "from": "n85",
+      "to": "n86"
+    },
+    {
+      "from": "n86",
+      "to": "n87"
+    },
+    {
+      "from": "n87",
+      "to": "n88"
+    },
+    {
+      "from": "n88",
+      "to": "n89"
+    },
+    {
+      "from": "n89",
+      "to": "n90"
+    },
+    {
+      "from": "n90",
+      "to": "n91"
+    },
+    {
+      "from": "n91",
+      "to": "n92"
+    },
+    {
+      "from": "n92",
+      "to": "n93"
+    },
+    {
+      "from": "n93",
+      "to": "n94"
+    },
+    {
+      "from": "n94",
+      "to": "n96"
+    },
+    {
+      "from": "n96",
+      "to": "n97"
+    },
+    {
+      "from": "n97",
+      "to": "n98"
+    },
+    {
+      "from": "n98",
+      "to": "n99"
+    },
+    {
+      "from": "n99",
+      "to": "n100"
+    },
+    {
+      "from": "n100",
+      "to": "n101"
+    },
+    {
+      "from": "n101",
+      "to": "n102"
+    },
+    {
+      "from": "n102",
+      "to": "n103"
+    },
+    {
+      "from": "n103",
+      "to": "n104"
+    },
+    {
+      "from": "n104",
+      "to": "n105"
+    },
+    {
+      "from": "n105",
+      "to": "n106"
+    },
+    {
+      "from": "n106",
+      "to": "n107"
+    },
+    {
+      "from": "n107",
+      "to": "n108"
+    },
+    {
+      "from": "n108",
+      "to": "n109"
+    },
+    {
+      "from": "n109",
+      "to": "n110"
+    },
+    {
+      "from": "n110",
+      "to": "n111"
+    },
+    {
+      "from": "n111",
+      "to": "n112"
+    },
+    {
+      "from": "n112",
+      "to": "n113"
+    },
+    {
+      "from": "n113",
+      "to": "n114"
+    },
+    {
+      "from": "n114",
+      "to": "n115"
+    },
+    {
+      "from": "n114",
+      "to": "n116"
+    },
+    {
+      "from": "n114",
+      "to": "n117"
+    },
+    {
+      "from": "n117",
+      "to": "n118"
+    },
+    {
+      "from": "n118",
+      "to": "n119"
+    },
+    {
+      "from": "n119",
+      "to": "n120"
+    },
+    {
+      "from": "n120",
+      "to": "n121"
+    },
+    {
+      "from": "n121",
+      "to": "n122"
+    },
+    {
+      "from": "n122",
+      "to": "n123"
+    },
+    {
+      "from": "n123",
+      "to": "n124"
+    },
+    {
+      "from": "n124",
+      "to": "n125"
+    },
+    {
+      "from": "n125",
+      "to": "n126"
+    },
+    {
+      "from": "n126",
+      "to": "n127"
+    },
+    {
+      "from": "n127",
+      "to": "n128"
+    },
+    {
+      "from": "n128",
+      "to": "n131"
+    },
+    {
+      "from": "n131",
+      "to": "n132"
+    },
+    {
+      "from": "n132",
+      "to": "n134"
+    },
+    {
+      "from": "n138",
+      "to": "n95"
+    },
+    {
+      "from": "n138",
+      "to": "n139"
+    },
+    {
+      "from": "n139",
+      "to": "n140"
+    },
+    {
+      "from": "n140",
+      "to": "n141"
+    },
+    {
+      "from": "n141",
+      "to": "n142"
+    },
+    {
+      "from": "n142",
+      "to": "n143"
+    },
+    {
+      "from": "n150",
+      "to": "n151"
+    },
+    {
+      "from": "n143",
+      "to": "n144"
+    },
+    {
+      "from": "n144",
+      "to": "n150"
+    }
+  ]
+}

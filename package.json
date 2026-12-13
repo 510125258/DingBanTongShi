@@ -1,0 +1,40 @@
+{
+  "name": "dingbantongshi",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Local-first automation platform for Windows with an optional self-hosted cloud.",
+  "packageManager": "pnpm@10.30.3",
+  "engines": {
+    "node": ">=20.11.0",
+    "pnpm": ">=10.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "tinypool": "2.1.2"
+    }
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "secretlint": "secretlint \"**/*\"",
+    "i18n:check": "node scripts/check-i18n.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@secretlint/secretlint-rule-preset-recommend": "^9.0.0",
+    "@types/node": "^22.10.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "prettier": "^3.4.1",
+    "secretlint": "^9.0.0",
+    "turbo": "^2.3.3",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^4.1.12"
+  },
+  "license": "Apache-2.0"
+}

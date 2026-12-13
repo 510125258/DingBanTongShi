@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "dingbantongshi.example.hello",
+  "name": "Hello Connector",
+  "version": "1.0.0",
+  "description": "Minimal DingBanTongShi connector example.",
+  "baseUrl": "https://api.example.com",
+  "auth": { "type": "none" },
+  "permissions": ["network"],
+  "operations": [
+    {
+      "id": "listItems",
+      "method": "GET",
+      "path": "/items",
+      "input": [{ "name": "limit", "type": "number" }]
+    }
+  ]
+}

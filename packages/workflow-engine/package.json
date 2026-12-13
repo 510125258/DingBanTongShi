@@ -1,0 +1,37 @@
+{
+  "name": "@dingbantongshi/workflow-engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run",
+    "benchmark": "node benchmark.mjs"
+  },
+  "dependencies": {
+    "@dingbantongshi/execution-logger": "workspace:*",
+    "@dingbantongshi/workflow-schema": "workspace:*",
+    "amqplib": "^2.4.4",
+    "mqtt": "^5.17.0"
+  },
+  "devDependencies": {
+    "@types/amqplib": "^2.2.1",
+    "@types/node": "^22.10.0",
+    "aedes": "^2.1.0",
+    "typescript": "^5.6.3",
+    "vitest": "^4.1.12"
+  },
+  "license": "Apache-2.0"
+}

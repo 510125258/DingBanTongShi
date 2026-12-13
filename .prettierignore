@@ -1,0 +1,22 @@
+node_modules/
+dist/
+build/
+target/
+coverage/
+.turbo/
+.venv/
+__pycache__/
+.pytest_cache/
+*.spec
+pnpm-lock.yaml
+*.md
+
+dist-build/
+
+# Generated console bundles served by the cloud API.
+apps/customer-console/public/
+apps/platform-admin/public/
+
+# Generated release metadata and downloads.
+apps/website/release.json
+apps/website/static/downloads/

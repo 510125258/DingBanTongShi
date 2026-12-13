@@ -1,0 +1,14 @@
+[
+  {
+    "name": "json-extraction",
+    "system": "你只输出 JSON，不要解释。",
+    "prompt": "从“订单 A-100，金额 128.50 元”提取订单号和金额，返回 {\"orderNo\":\"...\",\"amount\":...}。",
+    "json": true,
+    "jsonKeys": ["orderNo", "amount"]
+  },
+  {
+    "name": "short-answer",
+    "prompt": "只回复两个字：收到",
+    "contains": ["收到"]
+  }
+]

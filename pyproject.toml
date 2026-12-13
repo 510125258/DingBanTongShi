@@ -1,0 +1,31 @@
+[project]
+name = "dingbantongshi-workers"
+version = "0.0.0"
+description = "DingBanTongShi Python workers and tests"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests/python",
+    "workers/desktop-worker/tests",
+    "workers/data-worker/tests",
+    "workers/ocr-worker/tests",
+]
+python_files = ["test_*.py"]
+pythonpath = [".", "workers/desktop-worker", "workers/data-worker", "workers/ocr-worker"]
+addopts = "-m \"not uia and not excel and not slow and not ocr\""
+markers = [
+    "uia: requires an interactive Windows desktop",
+    "excel: requires Microsoft Excel COM",
+    "slow: long-running performance checks",
+    "ocr: requires the RapidOCR engine",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["workers", "tests/python"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

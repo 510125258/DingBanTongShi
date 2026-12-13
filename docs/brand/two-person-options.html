@@ -1,0 +1,537 @@
+<title>双人标识方向</title>
+<meta
+  name="claude:search"
+  content="Six original two-person logo directions for the 顶班同事 / DingBanTongShi brand, shown as marks and app icons for comparison."
+/>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+  rel="stylesheet"
+/>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #edf1ee;
+    --surface: #f8faf8;
+    --surface-2: #e2eae5;
+    --ink: #0b1f1c;
+    --muted: #5e726c;
+    --faint: #879893;
+    --line: #c8d5d0;
+    --primary: #0e5f54;
+    --accent: #f25a2b;
+    --night: #0a1513;
+    --font-display: 'Bricolage Grotesque', 'Noto Sans SC', sans-serif;
+    --font-body: 'IBM Plex Sans', 'Noto Sans SC', sans-serif;
+    --font-mono: 'IBM Plex Mono', 'Noto Sans SC', monospace;
+    --logo-primary: #0e5f54;
+    --logo-accent: #f25a2b;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      color-scheme: dark;
+      --bg: #07110f;
+      --surface: #0d1c19;
+      --surface-2: #122620;
+      --ink: #edf5f1;
+      --muted: #9bb4ac;
+      --faint: #718a82;
+      --line: #243b35;
+      --primary: #8fe3d2;
+      --accent: #ff7a4d;
+      --night: #050c0a;
+      --logo-primary: #8fe3d2;
+      --logo-accent: #ff7a4d;
+    }
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #07110f;
+    --surface: #0d1c19;
+    --surface-2: #122620;
+    --ink: #edf5f1;
+    --muted: #9bb4ac;
+    --faint: #718a82;
+    --line: #243b35;
+    --primary: #8fe3d2;
+    --accent: #ff7a4d;
+    --night: #050c0a;
+    --logo-primary: #8fe3d2;
+    --logo-accent: #ff7a4d;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+  }
+
+  .page {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    padding-block: 30px 50px;
+    padding-left: max(18px, env(safe-area-inset-left, 0px));
+    padding-right: max(18px, env(safe-area-inset-right, 0px));
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .toggle {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 8px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  h1 {
+    margin: 26px 0 8px;
+    font-family: var(--font-display);
+    font-size: clamp(42px, 7vw, 76px);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 0.94;
+  }
+
+  .lede {
+    max-width: 44rem;
+    margin: 0 0 28px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .letter {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--faint);
+  }
+
+  h2 {
+    margin: 2px 0 0;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .sub {
+    margin: 1px 0 0;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .stage {
+    display: grid;
+    place-items: center;
+    min-height: 190px;
+    padding: 20px;
+    border-radius: 13px;
+    background: var(--surface-2);
+  }
+
+  .stage .mark {
+    width: 124px;
+    height: 124px;
+  }
+
+  .mark svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .dark-tile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 11px;
+    background: var(--night);
+    color: #edf5f1;
+    --logo-primary: #8fe3d2;
+    --logo-accent: #ff7a4d;
+  }
+
+  .dark-tile .mark {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+  }
+
+  .dark-tile b {
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .dark-tile span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 7px;
+    letter-spacing: 0.14em;
+    color: #9bb4ac;
+  }
+
+  .desc {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 4px 7px;
+    border-radius: 999px;
+    background: #d8ebe5;
+    color: #0e5f54;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .foot {
+    margin-top: 30px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--faint);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<svg aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden">
+  <defs>
+    <symbol id="a-together" viewBox="0 0 96 96">
+      <circle cx="33" cy="26" r="10" fill="var(--logo-primary)" />
+      <path d="M15 72 C15 54 23 44 33 44 C43 44 51 54 51 72 Z" fill="var(--logo-primary)" />
+      <circle cx="63" cy="26" r="10" fill="none" stroke="var(--logo-accent)" stroke-width="5" />
+      <path
+        d="M45 72 C45 54 53 44 63 44 C73 44 81 54 81 72"
+        fill="none"
+        stroke="var(--logo-accent)"
+        stroke-width="5"
+        stroke-linecap="round"
+      />
+    </symbol>
+
+    <symbol id="b-blocks" viewBox="0 0 96 96">
+      <circle cx="30" cy="25" r="10" fill="var(--logo-primary)" />
+      <rect x="16" y="42" width="28" height="32" rx="14" fill="var(--logo-primary)" />
+      <circle cx="66" cy="25" r="10" fill="none" stroke="var(--logo-accent)" stroke-width="5" />
+      <rect
+        x="52"
+        y="42"
+        width="28"
+        height="32"
+        rx="14"
+        fill="none"
+        stroke="var(--logo-accent)"
+        stroke-width="5"
+      />
+    </symbol>
+
+    <symbol id="c-overlap" viewBox="0 0 96 96">
+      <circle cx="34" cy="26" r="10" fill="var(--logo-primary)" />
+      <path d="M14 72 C14 54 22 44 34 44 C46 44 54 54 54 72 Z" fill="var(--logo-primary)" />
+      <circle cx="62" cy="26" r="10" fill="none" stroke="var(--logo-accent)" stroke-width="5" />
+      <path
+        d="M42 72 C42 54 50 44 62 44 C74 44 82 54 82 72"
+        fill="none"
+        stroke="var(--logo-accent)"
+        stroke-width="5"
+        stroke-linecap="round"
+      />
+    </symbol>
+
+    <symbol id="d-offset" viewBox="0 0 96 96">
+      <circle cx="30" cy="24" r="9" fill="var(--logo-primary)" />
+      <path d="M14 70 C14 54 21 45 30 45 C39 45 46 54 46 70 Z" fill="var(--logo-primary)" />
+      <circle cx="65" cy="30" r="10" fill="none" stroke="var(--logo-accent)" stroke-width="5" />
+      <path
+        d="M48 75 C48 58 56 49 65 49 C75 49 82 58 82 75"
+        fill="none"
+        stroke="var(--logo-accent)"
+        stroke-width="5"
+        stroke-linecap="round"
+      />
+    </symbol>
+
+    <symbol id="e-dot" viewBox="0 0 96 96">
+      <circle cx="30" cy="26" r="10" fill="var(--logo-primary)" />
+      <path d="M13 72 C13 54 21 44 30 44 C39 44 47 54 47 72 Z" fill="var(--logo-primary)" />
+      <circle cx="66" cy="26" r="10" fill="none" stroke="var(--logo-accent)" stroke-width="5" />
+      <path
+        d="M49 72 C49 54 57 44 66 44 C76 44 83 54 83 72"
+        fill="none"
+        stroke="var(--logo-accent)"
+        stroke-width="5"
+        stroke-linecap="round"
+      />
+      <circle cx="48" cy="26" r="5" fill="var(--logo-accent)" />
+    </symbol>
+
+    <symbol id="f-chevron" viewBox="0 0 96 96">
+      <circle cx="30" cy="26" r="10" fill="var(--logo-primary)" />
+      <path d="M13 72 C13 54 21 44 30 44 C39 44 47 54 47 72 Z" fill="var(--logo-primary)" />
+      <circle cx="66" cy="26" r="10" fill="none" stroke="var(--logo-accent)" stroke-width="5" />
+      <path
+        d="M49 72 C49 54 57 44 66 44 C76 44 83 54 83 72"
+        fill="none"
+        stroke="var(--logo-accent)"
+        stroke-width="5"
+        stroke-linecap="round"
+      />
+      <path
+        d="M43 54 L49 60 L43 66"
+        fill="none"
+        stroke="var(--logo-accent)"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </symbol>
+  </defs>
+</svg>
+
+<main class="page">
+  <div class="top">
+    <span class="kicker">Identity options · two people</span>
+    <button class="toggle" id="theme-toggle" type="button">明 / 暗</button>
+  </div>
+
+  <h1>双人标识方向</h1>
+  <p class="lede">
+    六个原创方案，都保留“一个在岗、一个接班”的双人关系，不使用地面线，也不模仿现有品牌。选一个字母，我再落到全部资产。
+  </p>
+
+  <div class="grid">
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="letter">A</div>
+          <h2>并肩</h2>
+          <p class="sub">Together</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="mark">
+          <svg viewBox="0 0 96 96"><use href="#a-together"></use></svg>
+        </div>
+      </div>
+      <div class="dark-tile">
+        <div class="mark">
+          <svg viewBox="0 0 96 96"><use href="#a-together"></use></svg>
+        </div>
+        <div><b>顶班同事</b><span>DINGBAN TONGSHI</span></div>
+      </div>
+      <p class="desc">实心 + 描边，两个同事同高并肩。最稳、最直接。</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="letter">B</div>
+          <h2>双柱</h2>
+          <p class="sub">Blocks</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="mark">
+          <svg viewBox="0 0 96 96"><use href="#b-blocks"></use></svg>
+        </div>
+      </div>
+      <div class="dark-tile">
+        <div class="mark">
+          <svg viewBox="0 0 96 96"><use href="#b-blocks"></use></svg>
+        </div>
+        <div><b>顶班同事</b><span>DINGBAN TONGSHI</span></div>
+      </div>
+      <p class="desc">圆头 + 圆角身体，最几何、最像 App 图标；企业感更强。</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="letter">C</div>
+          <h2>交叠</h2>
+          <p class="sub">Overlap</p>
+        </div>
+        <span class="tag">采用</span>
+      </div>
+      <div class="stage">
+        <div class="mark">
+          <svg viewBox="0 0 96 96"><use href="#c-overlap"></use></svg>
+        </div>
+      </div>
+      <div class="dark-tile">
+        <div class="mark">
+          <svg viewBox="0 0 96 96"><use href="#c-overlap"></use></svg>
+        </div>
+        <div><b>顶班同事</b><span>DINGBAN TONGSHI</span></div>
+      </div>
+      <p class="desc">两个肩线交叠，强调“交接”和“并肩”，比 A 更紧密。</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="letter">D</div>
+          <h2>错位</h2>
+          <p class="sub">Offset</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="mark">
+          <svg viewBox="0 0 96 96"><use href="#d-offset"></use></svg>
+        </div>
+      </div>
+      <div class="dark-tile">
+        <div class="mark">
+          <svg viewBox="0 0 96 96"><use href="#d-offset"></use></svg>
+        </div>
+        <div><b>顶班同事</b><span>DINGBAN TONGSHI</span></div>
+      </div>
+      <p class="desc">一个略前、一个略后，像在岗与接班的自然站位，更有层次。</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="letter">E</div>
+          <h2>连接点</h2>
+          <p class="sub">Dot</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="mark">
+          <svg viewBox="0 0 96 96"><use href="#e-dot"></use></svg>
+        </div>
+      </div>
+      <div class="dark-tile">
+        <div class="mark">
+          <svg viewBox="0 0 96 96"><use href="#e-dot"></use></svg>
+        </div>
+        <div><b>顶班同事</b><span>DINGBAN TONGSHI</span></div>
+      </div>
+      <p class="desc">两个头之间的橙点代表“交出去的那一下”，适合强调交接。</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="letter">F</div>
+          <h2>交接箭头</h2>
+          <p class="sub">Handoff</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="mark">
+          <svg viewBox="0 0 96 96"><use href="#f-chevron"></use></svg>
+        </div>
+      </div>
+      <div class="dark-tile">
+        <div class="mark">
+          <svg viewBox="0 0 96 96"><use href="#f-chevron"></use></svg>
+        </div>
+        <div><b>顶班同事</b><span>DINGBAN TONGSHI</span></div>
+      </div>
+      <p class="desc">两个身体之间的箭头表示“把班交出去”，更有动作感。</p>
+    </article>
+  </div>
+
+  <div class="foot">顶班同事 / DingBanTongShi · logo directions · 2026</div>
+</main>
+
+<script>
+  (() => {
+    const button = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+    button?.addEventListener('click', () => {
+      const current = root.dataset.theme;
+      const systemDark =
+        window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const next = current
+        ? current === 'dark'
+          ? 'light'
+          : 'dark'
+        : systemDark
+          ? 'light'
+          : 'dark';
+      root.dataset.theme = next;
+      button.textContent = next === 'dark' ? '切到亮色' : '切到暗色';
+    });
+  })();
+</script>

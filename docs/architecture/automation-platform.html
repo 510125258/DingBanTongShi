@@ -1,0 +1,1679 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>顶班同事自动化平台架构 v3</title>
+    <style>
+      :root {
+        --ink: #10231f;
+        --muted: #5d6f69;
+        --line: #d8e2dc;
+        --paper: #f4f7f2;
+        --card: #ffffff;
+        --accent: #0f5c4d;
+        --accent-soft: #e4f1eb;
+        --accent-line: #9ec9bb;
+        --amber: #a86414;
+        --amber-soft: #fbf1df;
+        --slate: #6b7a86;
+        --slate-soft: #eef1f4;
+        --shadow: 0 10px 30px rgba(16, 35, 31, 0.06);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #e7ede8;
+      }
+      body {
+        font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      .canvas {
+        width: 1440px;
+        margin: 0 auto;
+        padding: 56px 64px 48px;
+        background:
+          radial-gradient(circle at 88% 2%, rgba(15, 92, 77, 0.1), transparent 32%),
+          radial-gradient(circle at 6% 98%, rgba(168, 100, 20, 0.07), transparent 30%),
+          linear-gradient(180deg, #f7faf6 0%, var(--paper) 100%);
+        position: relative;
+        overflow: hidden;
+      }
+      .canvas::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(16, 35, 31, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(16, 35, 31, 0.035) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 40%);
+        pointer-events: none;
+      }
+      .inner {
+        position: relative;
+        z-index: 1;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+        padding-bottom: 30px;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .brand .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      .brand span {
+        color: var(--muted);
+        font-weight: 500;
+        letter-spacing: 0.14em;
+      }
+      h1 {
+        margin: 18px 0 12px;
+        font-size: 54px;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        font-weight: 750;
+      }
+      h1 em {
+        color: var(--accent);
+        font-style: normal;
+      }
+      .lede {
+        margin: 0;
+        max-width: 760px;
+        font-size: 16px;
+        line-height: 1.8;
+        color: var(--muted);
+      }
+      .meta {
+        text-align: right;
+        min-width: 256px;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.9;
+        padding-top: 8px;
+      }
+      .meta strong {
+        display: block;
+        color: var(--ink);
+        font-size: 13px;
+        letter-spacing: 0.04em;
+      }
+
+      .positioning {
+        margin-top: 26px;
+        display: grid;
+        grid-template-columns: 1fr 52px 1.25fr;
+        align-items: stretch;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .pos-side {
+        padding: 22px 26px;
+      }
+      .pos-side.rpa {
+        background: #f8f5ef;
+      }
+      .pos-side.platform {
+        background: var(--accent);
+        color: #eef8f3;
+      }
+      .pos-kicker {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .platform .pos-kicker {
+        color: #a9d6c8;
+      }
+      .pos-title {
+        margin: 6px 0 6px;
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .pos-copy {
+        margin: 0;
+        font-size: 12.5px;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+      .platform .pos-copy {
+        color: #cfe7dd;
+      }
+      .pos-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(90deg, #f3f6f2, #e8f1ec);
+        color: var(--accent);
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .pos-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+      }
+      .pos-tags span {
+        font-size: 10.5px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .metric {
+        background: rgba(255, 255, 255, 0.74);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 18px;
+      }
+      .metric b {
+        display: block;
+        font-size: 24px;
+        letter-spacing: -0.02em;
+      }
+      .metric span {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .layer {
+        margin-top: 34px;
+      }
+      .layer-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 14px;
+      }
+      .layer-num {
+        flex: 0 0 auto;
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 700;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 14px rgba(15, 92, 77, 0.22);
+      }
+      .layer-head h2 {
+        margin: 0;
+        font-size: 21px;
+        letter-spacing: -0.01em;
+      }
+      .layer-head p {
+        margin: 4px 0 0;
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .layer-head .badge {
+        margin-left: auto;
+        margin-top: 6px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+      .badge::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .delivered {
+        background: var(--accent-soft);
+        color: var(--accent);
+        border: 1px solid var(--accent-line);
+      }
+      .partial {
+        background: var(--amber-soft);
+        color: var(--amber);
+        border: 1px solid #e6c993;
+      }
+      .planned {
+        background: var(--slate-soft);
+        color: var(--slate);
+        border: 1px solid #cfd7dd;
+      }
+
+      .domain-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .domain {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px 18px 16px;
+        box-shadow: 0 4px 14px rgba(16, 35, 31, 0.035);
+        display: flex;
+        flex-direction: column;
+        min-height: 158px;
+      }
+      .domain-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: var(--accent-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent);
+        flex: 0 0 auto;
+      }
+      .icon svg {
+        width: 19px;
+        height: 19px;
+      }
+      .domain h3 {
+        margin: 0;
+        font-size: 15.5px;
+      }
+      .count {
+        margin-left: auto;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 3px 7px;
+        border-radius: 999px;
+      }
+      .domain p {
+        margin: 10px 0 0;
+        font-size: 12px;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+      .tags {
+        margin-top: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        padding-top: 12px;
+      }
+      .tags span {
+        font-size: 10px;
+        color: #4e625b;
+        background: #f1f5f2;
+        border: 1px solid #e1e9e4;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+      .domain.wide {
+        grid-column: span 2;
+      }
+      .domain.ai {
+        background: linear-gradient(135deg, #ffffff 0%, #f0f7f3 100%);
+      }
+
+      .flow {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 44px;
+        color: var(--accent);
+        position: relative;
+      }
+      .flow::before {
+        content: '';
+        width: 2px;
+        height: 18px;
+        background: var(--accent-line);
+      }
+      .flow::after {
+        content: '';
+        width: 0;
+        height: 0;
+        border-left: 6px solid transparent;
+        border-right: 6px solid transparent;
+        border-top: 9px solid var(--accent);
+        position: absolute;
+        bottom: 9px;
+      }
+
+      .engine {
+        background: linear-gradient(135deg, #0f5c4d, #11705c 60%, #17836b);
+        border-radius: 20px;
+        padding: 24px 26px;
+        color: #edf8f3;
+        box-shadow: 0 16px 40px rgba(15, 92, 77, 0.22);
+        display: grid;
+        grid-template-columns: 1.05fr 2fr;
+        gap: 26px;
+      }
+      .engine h3 {
+        margin: 2px 0 8px;
+        font-size: 22px;
+        letter-spacing: -0.01em;
+      }
+      .engine p {
+        margin: 0;
+        font-size: 12.5px;
+        line-height: 1.75;
+        color: #c5e3d9;
+      }
+      .engine .engine-badge {
+        display: inline-flex;
+        margin-top: 12px;
+        font-size: 10.5px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.13);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: #d9f0e8;
+      }
+      .engine-nodes {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        align-content: center;
+      }
+      .engine-nodes span {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 10px;
+        padding: 10px 8px;
+        text-align: center;
+        font-size: 11.5px;
+        color: #eaf7f2;
+      }
+
+      .exec-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .exec {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: 0 4px 14px rgba(16, 35, 31, 0.035);
+      }
+      .exec h3 {
+        margin: 0 0 4px;
+        font-size: 15px;
+      }
+      .exec .sub {
+        font-size: 10.5px;
+        color: var(--accent);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+      }
+      .exec ul {
+        margin: 10px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .exec li {
+        font-size: 11.5px;
+        color: var(--muted);
+        padding: 5px 0 5px 14px;
+        position: relative;
+        border-top: 1px dashed #e8eeea;
+      }
+      .exec li:first-child {
+        border-top: 0;
+      }
+      .exec li::before {
+        content: '';
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent-line);
+        position: absolute;
+        left: 0;
+        top: 12px;
+      }
+
+      .plane-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .plane {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: 0 4px 14px rgba(16, 35, 31, 0.035);
+        display: flex;
+        flex-direction: column;
+      }
+      .plane.control {
+        border-top: 3px solid var(--accent);
+      }
+      .plane.execution {
+        border-top: 3px solid #3f7f9c;
+      }
+      .plane.data {
+        border-top: 3px solid var(--amber);
+      }
+      .plane .sub {
+        font-size: 10.5px;
+        color: var(--accent);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+      }
+      .plane h3 {
+        margin: 4px 0 10px;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .plane h3 .badge {
+        margin-left: auto;
+      }
+      .plane-block {
+        border-top: 1px dashed #e8eeea;
+        padding: 9px 0;
+      }
+      .plane-block:first-of-type {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .plane-block b {
+        display: block;
+        font-size: 11.5px;
+        color: var(--ink);
+      }
+      .plane-block span {
+        display: block;
+        margin-top: 3px;
+        font-size: 10.8px;
+        line-height: 1.62;
+        color: var(--muted);
+      }
+
+      .loop-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 20px 22px;
+        box-shadow: var(--shadow);
+      }
+      .loop-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .loop-head h3 {
+        margin: 0;
+        font-size: 17px;
+      }
+      .loop-head p {
+        margin: 4px 0 0;
+        font-size: 11.5px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .loop-head .badge {
+        margin-left: auto;
+        margin-top: 2px;
+      }
+      .loop-steps {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .loop-step {
+        background: #f3f8f5;
+        border: 1px solid #dfeae4;
+        border-radius: 12px;
+        padding: 10px;
+        position: relative;
+      }
+      .loop-step:not(:last-child)::after {
+        content: '›';
+        position: absolute;
+        right: -7px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--accent-line);
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .loop-step b {
+        display: block;
+        font-size: 11.5px;
+      }
+      .loop-step span {
+        display: block;
+        margin-top: 3px;
+        font-size: 9.8px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .loop-step em {
+        display: block;
+        margin-top: 5px;
+        font-style: normal;
+        font-size: 9px;
+        color: var(--accent);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .boundary-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .boundary {
+        background: #fbfdfb;
+        border: 1px dashed #cfdcd5;
+        border-radius: 14px;
+        padding: 14px 16px;
+      }
+      .boundary h4 {
+        margin: 0 0 8px;
+        font-size: 12.5px;
+      }
+      .boundary p {
+        margin: 0;
+        font-size: 10.8px;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+      .zones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      .zones span {
+        font-size: 10px;
+        padding: 3px 7px;
+        border-radius: 6px;
+        background: #eef5f1;
+        border: 1px solid #dbe8e1;
+        color: #3f5e54;
+      }
+      .boundary ul {
+        margin: 6px 0 0;
+        padding-left: 16px;
+      }
+      .boundary li {
+        font-size: 10.8px;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+
+      .mgmt-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .mgmt {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .mgmt h3 {
+        margin: 0 0 6px;
+        font-size: 13.5px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .mgmt h3 .badge {
+        margin-left: auto;
+        font-size: 9.5px;
+        padding: 2px 6px;
+      }
+      .mgmt p {
+        margin: 0;
+        font-size: 11px;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+
+      .ext-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .ext {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+      }
+      .ext h3 {
+        margin: 0 0 6px;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .ext p {
+        margin: 0;
+        font-size: 11.5px;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+      .ext.planned-card {
+        background: #fafbfa;
+        border-style: dashed;
+      }
+
+      .note-bar {
+        margin-top: 12px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 16px;
+        background: #fbfdfb;
+        border: 1px dashed #cfdcd5;
+        border-radius: 12px;
+        font-size: 11px;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+      .note-bar b {
+        color: var(--accent);
+        white-space: nowrap;
+      }
+
+      .flow-card {
+        margin-top: 14px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: 0 4px 14px rgba(16, 35, 31, 0.035);
+      }
+      .flow-title {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .flow-title h3 {
+        margin: 0;
+        font-size: 14.5px;
+      }
+      .flow-title p {
+        margin: 3px 0 0;
+        font-size: 10.8px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      .flow-title .badge {
+        margin-left: auto;
+      }
+      .flow-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .flow-step {
+        background: #f3f8f5;
+        border: 1px solid #dfeae4;
+        border-radius: 10px;
+        padding: 9px;
+        min-height: 64px;
+      }
+      .flow-step b {
+        display: block;
+        font-size: 10.8px;
+      }
+      .flow-step span {
+        display: block;
+        margin-top: 3px;
+        font-size: 9.6px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .flow-step em {
+        display: block;
+        margin-top: 5px;
+        font-style: normal;
+        font-size: 8.8px;
+        color: var(--accent);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .state-row {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 10px;
+        align-items: start;
+        padding: 9px 0;
+        border-top: 1px dashed #e8eeea;
+      }
+      .state-row:first-of-type {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .state-label {
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .state-lane {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        align-items: center;
+      }
+      .state-chip {
+        font-size: 9.8px;
+        padding: 3px 7px;
+        border-radius: 999px;
+        background: #f1f5f2;
+        border: 1px solid #e1e9e4;
+        color: #445a52;
+        white-space: nowrap;
+      }
+      .state-arrow {
+        color: var(--accent-line);
+        font-size: 12px;
+      }
+      .assurance-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .assurance {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .assurance h3 {
+        margin: 0 0 6px;
+        font-size: 13.5px;
+      }
+      .assurance p {
+        margin: 0;
+        font-size: 10.8px;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+      .assurance .badge {
+        margin-top: 8px;
+      }
+
+      .crosscut {
+        margin-top: 30px;
+        border-top: 1px solid var(--line);
+        padding-top: 22px;
+        display: grid;
+        grid-template-columns: 1.15fr repeat(5, 1fr);
+        gap: 14px;
+      }
+      .crosscut h3 {
+        margin: 0;
+        font-size: 14px;
+      }
+      .crosscut p {
+        margin: 4px 0 0;
+        font-size: 10.5px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .crosscut .item {
+        border-left: 2px solid var(--accent-line);
+        padding-left: 12px;
+      }
+
+      footer {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 28px;
+      }
+      .deploy {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .deploy span {
+        font-size: 10.5px;
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 8px;
+        padding: 6px 9px;
+        color: #445a52;
+      }
+      .roadmap {
+        font-size: 10.5px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+      .roadmap b {
+        color: var(--amber);
+      }
+      .legend {
+        display: flex;
+        gap: 14px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      .foot-note {
+        margin-top: 16px;
+        font-size: 10px;
+        color: #8a9993;
+        letter-spacing: 0.02em;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="canvas">
+      <div class="inner">
+        <header>
+          <div>
+            <div class="brand">
+              <span class="dot"></span>DINGBANTONGSHI <span>PLATFORM BLUEPRINT</span>
+            </div>
+            <h1>统一<em>自动化平台</em>架构</h1>
+            <p class="lede">
+              不是单点 RPA 工具，而是把浏览器、桌面、移动、文件、数据、API、连接器
+              与调度统一到同一套流程引擎，并通过控制面、执行面、数据面、发布管道和治理闭环完成平台化运营。移动端坚持自研
+              ADB 路线，不依赖 Appium。
+            </p>
+          </div>
+          <div class="meta">
+            <strong>Architecture · v3.7</strong>
+            2026-12<br />
+            能力域 · 引擎 · 运行平面 · 发布/状态 · 信任链 · 部署
+          </div>
+        </header>
+
+        <section class="positioning">
+          <div class="pos-side rpa">
+            <div class="pos-kicker">RPA TOOL</div>
+            <div class="pos-title">录制回放</div>
+            <p class="pos-copy">单端界面操作，脚本脆弱，缺少统一执行、治理和扩展边界。</p>
+          </div>
+          <div class="pos-arrow">→</div>
+          <div class="pos-side platform">
+            <div class="pos-kicker">AUTOMATION PLATFORM</div>
+            <div class="pos-title">多端执行 + 编排 + 治理 + 扩展</div>
+            <p class="pos-copy">
+              统一工作流引擎、跨端执行器、运行证据、企业权限与审计，以及可持续扩展的动作生态。
+            </p>
+            <div class="pos-tags">
+              <span>7 大能力域</span><span>256 个动作</span><span>控制 / 执行 / 数据</span
+              ><span>本地 + 无人值守</span><span>可插拔扩展</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="metrics">
+          <div class="metric"><b>7</b><span>自动化能力域</span></div>
+          <div class="metric"><b>256</b><span>内置业务动作</span></div>
+          <div class="metric"><b>3</b><span>端侧执行：浏览器 / 桌面 / 移动</span></div>
+          <div class="metric"><b>3</b><span>运行平面：控制 / 执行 / 数据</span></div>
+        </div>
+
+        <section class="layer">
+          <div class="layer-head">
+            <div class="layer-num">01</div>
+            <div>
+              <h2>能力域 · Capability Domains</h2>
+              <p>统一抽象每一类自动化对象；节点参数、元素库、失败取证和变量语义保持一致。</p>
+            </div>
+            <span class="badge delivered">核心已交付</span>
+          </div>
+          <div class="domain-grid">
+            <article class="domain">
+              <div class="domain-top">
+                <div class="icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="9" />
+                    <path
+                      d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"
+                    />
+                  </svg>
+                </div>
+                <h3>浏览器自动化</h3>
+                <span class="count">44</span>
+              </div>
+              <p>网页点击、表单、上传下载、网络拦截、HAR / Trace、断言与多策略定位。</p>
+              <div class="tags">
+                <span>Playwright</span><span>身份 / 代理</span><span>网络</span>
+              </div>
+            </article>
+            <article class="domain">
+              <div class="domain-top">
+                <div class="icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="4" width="18" height="12" rx="2" />
+                    <path d="M8 20h8M12 16v4" />
+                  </svg>
+                </div>
+                <h3>桌面自动化</h3>
+                <span class="count">30</span>
+              </div>
+              <p>Windows 窗口、UIA 控件、键鼠、文件对话框、图像与窗口内 OCR 兜底、桌面断言。</p>
+              <div class="tags">
+                <span>UIA</span><span>窗口内 OCR</span><span>焦点恢复</span><span>多窗口</span>
+              </div>
+            </article>
+            <article class="domain">
+              <div class="domain-top">
+                <div class="icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="7" y="2.5" width="10" height="19" rx="2.2" />
+                    <path d="M10 5h4M11 18.5h2" />
+                  </svg>
+                </div>
+                <h3>移动自动化</h3>
+                <span class="count">28</span>
+              </div>
+              <p>
+                自研 Android ADB
+                栈：设备池并行、应用管理、元素/坐标点击、手势、输入、文件、录屏与录制。
+              </p>
+              <div class="tags">
+                <span>自研 ADB</span><span>无 Appium</span><span>设备池并行</span
+                ><span>断线重连</span><span>ADBKeyboard</span>
+              </div>
+            </article>
+            <article class="domain">
+              <div class="domain-top">
+                <div class="icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path
+                      d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"
+                    />
+                  </svg>
+                </div>
+                <h3>文件自动化</h3>
+                <span class="count">15</span>
+              </div>
+              <p>文件监控、复制移动、压缩解压、按规则归档、路径解析与清理。</p>
+              <div class="tags"><span>监控</span><span>归档</span><span>批处理</span></div>
+            </article>
+            <article class="domain">
+              <div class="domain-top">
+                <div class="icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <ellipse cx="12" cy="5.5" rx="8" ry="3" />
+                    <path
+                      d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"
+                    />
+                  </svg>
+                </div>
+                <h3>数据自动化</h3>
+                <span class="count">21</span>
+              </div>
+              <p>Excel / CSV、公式与样式、数据库查询、表格清洗、业务报表与二维码。</p>
+              <div class="tags"><span>表格</span><span>数据库</span><span>二维码</span></div>
+            </article>
+            <article class="domain">
+              <div class="domain-top">
+                <div class="icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M9 7V4M15 7V4M7 7h10v6a5 5 0 0 1-10 0Z" />
+                    <path d="M12 18v3" />
+                  </svg>
+                </div>
+                <h3>API 与集成</h3>
+                <span class="count">22</span>
+              </div>
+              <p>
+                HTTP / Webhook、连接器操作、邮件收发、IM 通知、SFTP / FTP、S3 / WebDAV 与短信语音。
+              </p>
+              <div class="tags"><span>HTTP</span><span>连接器</span><span>对象存储</span></div>
+            </article>
+            <article class="domain">
+              <div class="domain-top">
+                <div class="icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="8.5" />
+                    <path d="M12 7v5l3.5 2" />
+                  </svg>
+                </div>
+                <h3>任务调度</h3>
+                <span class="count">∞</span>
+              </div>
+              <p>Cron、热键、文件变化、邮件、Webhook、任务完成、开机与手动触发。</p>
+              <div class="tags">
+                <span>本地计划</span><span>云端队列</span><span>事件驱动</span>
+              </div>
+            </article>
+            <article class="domain ai">
+              <div class="domain-top">
+                <div class="icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z" />
+                    <path d="M18 15l.9 2.6L21 18.5l-2.1.9L18 22l-.9-2.6L15 18.5l2.1-.9Z" />
+                  </svg>
+                </div>
+                <h3>AI · 视觉 · 人工</h3>
+                <span class="count">横切</span>
+              </div>
+              <p>
+                流程生成、元素修复、失败分析、字段提取；主备模型路由、发送前脱敏与评测集；OCR /
+                图像视觉兜底；人工确认与输入。
+              </p>
+              <div class="tags">
+                <span>AI 路由</span><span>隐私脱敏</span><span>视觉兜底</span
+                ><span>Human-in-loop</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <div class="note-bar">
+          <b>移动端自研路线</b>
+          <span
+            >Android 直接使用 ADB + UIAutomator，不引入 Appium、WebDriver 或 JDK 运行时。iOS
+            需要独立的 macOS/XCTest 执行端，尚未交付；Windows 桌面和浏览器继续使用 UIA/OCR 与
+            Playwright。</span
+          >
+        </div>
+
+        <div class="flow"></div>
+
+        <section class="layer">
+          <div class="engine">
+            <div>
+              <div class="pos-kicker" style="color: #a9d6c8">02 · WORKFLOW ENGINE</div>
+              <h3>统一工作流引擎</h3>
+              <p>
+                跨端节点混排在同一张画布：条件、循环、变量、异常、子流程、人工暂停与断点调试共享一套语义。切换端侧不改变编排方式。
+              </p>
+              <span class="engine-badge">同一套 DSL · 同一套运行语义</span>
+            </div>
+            <div class="engine-nodes">
+              <span>流程编排</span><span>条件 / 多分支</span><span>循环 / 逐行</span
+              ><span>变量 / 表达式</span> <span>异常 / 重试</span><span>子流程</span
+              ><span>人工暂停</span><span>256 个动作</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="flow"></div>
+
+        <section class="layer">
+          <div class="layer-head">
+            <div class="layer-num">03</div>
+            <div>
+              <h2>运行平面 · Control / Execution / Data</h2>
+              <p>
+                控制面负责触发、队列、租约与机器人生命周期；执行面负责本地与无人值守运行；数据面负责证据、凭证与保留。
+              </p>
+            </div>
+            <span class="badge delivered">核心已交付</span>
+          </div>
+          <div class="plane-grid">
+            <article class="plane control">
+              <div class="sub">CONTROL PLANE</div>
+              <h3>
+                控制面 · 队列与机器人
+                <span class="badge delivered">已交付</span>
+              </h3>
+              <div class="plane-block">
+                <b>触发与调度</b>
+                <span>Cron、热键、文件变化、邮件、Webhook、任务完成、开机与手动触发。</span>
+              </div>
+              <div class="plane-block">
+                <b>队列与租约</b>
+                <span
+                  >本机 + 云端队列、优先级、能力匹配、租约/心跳/回收、失败重试与队列项回退。</span
+                >
+              </div>
+              <div class="plane-block">
+                <b>机器人生命周期</b>
+                <span
+                  >注册、审批、版本、能力标签、分组、心跳离线、排空、队列版本门槛、目标版本锁定、自动升级指令和并发上限已落地；静默安装回滚列为后续增强。</span
+                >
+              </div>
+            </article>
+            <article class="plane execution">
+              <div class="sub">EXECUTION PLANE</div>
+              <h3>
+                执行面 · 本地与无人值守
+                <span class="badge delivered">主链路已交付</span>
+              </h3>
+              <div class="plane-block">
+                <b>本地执行器</b>
+                <span
+                  >Node / Python sidecar 随客户端分发；浏览器、桌面、移动、数据、文件、API 与连接器
+                  Worker。</span
+                >
+              </div>
+              <div class="plane-block">
+                <b>并发与隔离</b>
+                <span>1–4 并发、浏览器身份/代理/指纹隔离、移动设备池并行与设备锁。</span>
+              </div>
+              <div class="plane-block">
+                <b>无人值守与恢复</b>
+                <span
+                  >LocalSystem 服务 +
+                  用户会话代理；实时画面、远程输入、锁屏暂缓、步骤级重试与断点续跑。</span
+                >
+              </div>
+            </article>
+            <article class="plane data">
+              <div class="sub">DATA PLANE</div>
+              <h3>
+                数据面 · 证据与配置
+                <span class="badge delivered">已交付</span>
+              </h3>
+              <div class="plane-block">
+                <b>运行证据</b>
+                <span
+                  >截图、HAR、Trace、UI 层级、变量快照与诊断包；内容寻址，本地或 S3 兼容存储。</span
+                >
+              </div>
+              <div class="plane-block">
+                <b>凭证与连接配置</b>
+                <span
+                  >DPAPI 凭证、API Key / OAuth、租户隔离；OAuth 刷新、令牌轮换和 scope
+                  已落地。</span
+                >
+              </div>
+              <div class="plane-block">
+                <b>保留与治理</b>
+                <span
+                  >按租户保留窗口、证据筛选、下载/删除审计、人工脱敏，以及文本/JSON 和图片 OCR
+                  自动脱敏已落地；OCR 不可用时回落人工脱敏。</span
+                >
+              </div>
+            </article>
+          </div>
+          <div class="flow-card">
+            <div class="flow-title">
+              <div>
+                <h3>证据生命周期 · Evidence Lifecycle</h3>
+                <p>运行证据从上传到删除都带租户、哈希、保留策略和审计，删除后审计仍可查询。</p>
+              </div>
+              <span class="badge delivered">已交付</span>
+            </div>
+            <div class="flow-strip">
+              <div class="flow-step">
+                <b>上传</b><span>截图 / HAR / Trace / 诊断包</span><em>已交付</em>
+              </div>
+              <div class="flow-step">
+                <b>哈希与索引</b><span>SHA-256、租户、设备、运行摘要</span><em>已交付</em>
+              </div>
+              <div class="flow-step">
+                <b>分类</b><span>screenshot / diagnostic / other</span><em>已交付</em>
+              </div>
+              <div class="flow-step">
+                <b>自动脱敏</b><span>文本/JSON/图片 OCR，人工兜底</span><em>已交付</em>
+              </div>
+              <div class="flow-step">
+                <b>保留窗口</b><span>按租户配置 1–3650 天</span><em>已交付</em>
+              </div>
+              <div class="flow-step"><b>删除</b><span>对象存储 + 元数据</span><em>已交付</em></div>
+              <div class="flow-step">
+                <b>审计</b><span>上传 / 下载 / 脱敏 / 删除</span><em>已交付</em>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="flow"></div>
+
+        <section class="layer">
+          <div class="layer-head">
+            <div class="layer-num">04</div>
+            <div>
+              <h2>运行闭环与信任边界 · Execution Loop</h2>
+              <p>从触发到告警的端到端主链路；每一步都需要可观测、可审计、可恢复。</p>
+            </div>
+            <span class="badge delivered">主链路与治理已交付</span>
+          </div>
+          <div class="loop-card">
+            <div class="loop-head">
+              <div>
+                <h3>运行闭环 · Execution Loop</h3>
+                <p>
+                  触发 → 队列 → 租约 → Runner → Worker → 证据 → 告警，失败时回到重试或人工处理。
+                </p>
+              </div>
+              <span class="badge delivered">主链路已交付</span>
+            </div>
+            <div class="loop-steps">
+              <div class="loop-step">
+                <b>01 · 触发</b><span>计划 / 事件 / 手动 / 子流程</span><em>Policy</em>
+              </div>
+              <div class="loop-step">
+                <b>02 · 入队</b><span>本机或云端队列，按优先级排序</span><em>Queue</em>
+              </div>
+              <div class="loop-step">
+                <b>03 · 租约</b><span>能力匹配、心跳、超时回收</span><em>Lease</em>
+              </div>
+              <div class="loop-step">
+                <b>04 · Runner</b><span>本地或无人值守执行器</span><em>Agent</em>
+              </div>
+              <div class="loop-step">
+                <b>05 · Worker</b><span>浏览器 / 桌面 / 移动 / 数据 / API</span><em>Execute</em>
+              </div>
+              <div class="loop-step">
+                <b>06 · 证据</b><span>截图 / HAR / Trace / 变量快照</span><em>Evidence</em>
+              </div>
+              <div class="loop-step">
+                <b>07 · 告警</b><span>通知、失败分析、重试或人工处理</span><em>Recover</em>
+              </div>
+            </div>
+            <div class="boundary-grid">
+              <div class="boundary">
+                <h4>信任边界</h4>
+                <div class="zones">
+                  <span>租户 / 企业策略</span><span>桌面客户端</span><span>Runner / 无人值守</span
+                  ><span>Worker / Sidecar</span><span>代码节点 / 插件 / 连接器</span
+                  ><span>Cloud API / PostgreSQL / S3</span>
+                </div>
+                <p>租户隔离 RLS、DPAPI、日志脱敏、内容寻址证据和插件发布者账号/分成账本已交付。</p>
+              </div>
+              <div class="boundary">
+                <h4>仍需闭环</h4>
+                <ul>
+                  <li>正式支付与发票</li>
+                  <li>iOS / 真机矩阵</li>
+                  <li>代码签名 / 干净 VM / 试点 SLA</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="flow"></div>
+
+        <section class="layer">
+          <div class="layer-head">
+            <div class="layer-num">05</div>
+            <div>
+              <h2>管理与治理 · Control &amp; Governance</h2>
+              <p>从“能跑”到“可运营”：任务、证据、权限、审计、告警、发布变更和租户运营。</p>
+            </div>
+            <span class="badge delivered">已交付</span>
+          </div>
+          <div class="mgmt-grid">
+            <div class="mgmt">
+              <h3>任务与模板</h3>
+              <p>任务中心、模板、草稿、版本、批量操作和运行计划。</p>
+            </div>
+            <div class="mgmt">
+              <h3>运行与证据</h3>
+              <p>步骤、耗时、变量快照、截图、HAR / Trace、失败分析。</p>
+            </div>
+            <div class="mgmt">
+              <h3>告警与通知</h3>
+              <p>企微 / 钉钉 / 飞书 / 通用 Webhook，失败即通知。</p>
+            </div>
+            <div class="mgmt">
+              <h3>企业治理</h3>
+              <p>SSO、SCIM、角色权限、租户隔离 RLS、审计与许可激活。</p>
+            </div>
+            <div class="mgmt">
+              <h3>
+                发布与变更
+                <span class="badge delivered">已交付</span>
+              </h3>
+              <p>
+                草稿、版本、dev / test /
+                prod、审批、部署/回滚、执行绑定和灰度已落地；节点弃用迁移机制、属性面板提示、迁移审计与批量迁移中心均已落地。
+              </p>
+            </div>
+            <div class="mgmt">
+              <h3>
+                多租户运营
+                <span class="badge delivered">已交付</span>
+              </h3>
+              <p>
+                RLS、SCIM、许可证生命周期、功能 entitlement 门禁和私有化离线 license
+                已交付；租户配额、API 限流、成本视图和计费 CSV
+                导出已落地；支付/发票接入属于外部门槛。
+              </p>
+            </div>
+          </div>
+          <div class="flow-card">
+            <div class="flow-title">
+              <div>
+                <h3>发布管道与执行绑定 · Release Pipeline</h3>
+                <p>
+                  工作流按环境提交、审批和部署；canary 按 runId 哈希分流，任务运行前读取 active
+                  release。
+                </p>
+              </div>
+              <span class="badge delivered">主链路已交付</span>
+            </div>
+            <div class="flow-strip">
+              <div class="flow-step">
+                <b>提交</b><span>本地任务 → dev / test / prod</span><em>已交付</em>
+              </div>
+              <div class="flow-step">
+                <b>审批</b><span>owner/admin；非 owner 不可自批</span><em>已交付</em>
+              </div>
+              <div class="flow-step"><b>dev</b><span>开发环境验证</span><em>环境</em></div>
+              <div class="flow-step"><b>test</b><span>测试环境验证</span><em>环境</em></div>
+              <div class="flow-step"><b>prod</b><span>生产环境</span><em>环境</em></div>
+              <div class="flow-step">
+                <b>灰度</b><span>canary 1–99%，按 runId 稳定哈希</span><em>已交付</em>
+              </div>
+              <div class="flow-step">
+                <b>全量 / 回滚</b><span>提升或回滚到历史版本</span><em>已交付</em>
+              </div>
+            </div>
+          </div>
+          <div class="flow-card">
+            <div class="flow-title">
+              <div>
+                <h3>运行状态机 · State Machines</h3>
+                <p>队列项、机器人和发布都有明确终态，避免“失败/离线/已替换”混在一起。</p>
+              </div>
+              <span class="badge delivered">已交付</span>
+            </div>
+            <div class="state-row">
+              <div class="state-label">队列项</div>
+              <div class="state-lane">
+                <span class="state-chip">pending</span><span class="state-arrow">→</span>
+                <span class="state-chip">processing</span><span class="state-arrow">→</span>
+                <span class="state-chip">success</span><span class="state-arrow">/</span>
+                <span class="state-chip">failed</span><span class="state-arrow">→</span>
+                <span class="state-chip">dead_letter</span>
+                <span class="state-arrow">·</span><span class="state-chip">cancelled</span>
+              </div>
+            </div>
+            <div class="state-row">
+              <div class="state-label">机器人</div>
+              <div class="state-lane">
+                <span class="state-chip">online</span><span class="state-arrow">↔</span>
+                <span class="state-chip">busy</span><span class="state-arrow">→</span>
+                <span class="state-chip">draining</span><span class="state-arrow">→</span>
+                <span class="state-chip">offline</span>
+                <span class="state-arrow">·</span><span class="state-chip">disabled</span>
+              </div>
+            </div>
+            <div class="state-row">
+              <div class="state-label">发布</div>
+              <div class="state-lane">
+                <span class="state-chip">pending</span><span class="state-arrow">→</span>
+                <span class="state-chip">approved</span><span class="state-arrow">→</span>
+                <span class="state-chip">canary</span><span class="state-arrow">→</span>
+                <span class="state-chip">deployed</span><span class="state-arrow">→</span>
+                <span class="state-chip">superseded</span>
+                <span class="state-arrow">·</span><span class="state-chip">rejected</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="flow"></div>
+
+        <section class="layer">
+          <div class="layer-head">
+            <div class="layer-num">06</div>
+            <div>
+              <h2>扩展生态 · Extension</h2>
+              <p>从内置动作目录走向可插拔平台：动作、连接器、代码运行时与插件市场分层演进。</p>
+            </div>
+            <span class="badge delivered">已交付</span>
+          </div>
+          <div class="ext-grid">
+            <article class="ext">
+              <h3>动作目录与元素库 <span class="badge delivered">已交付</span></h3>
+              <p>256 个业务动作卡片，网页 / 桌面 / 移动元素库，多策略定位与云端共享。</p>
+            </article>
+            <article class="ext">
+              <h3>连接器层 <span class="badge delivered">已交付</span></h3>
+              <p>
+                统一认证、分页、限流、重试、schema 与版本契约、HTTP
+                执行运行时、通用节点、注册表、模板库、发布者签名、桌面市场浏览和下载分成账本已交付；行业扩展与真实支付/发票属于外部门槛。
+              </p>
+            </article>
+            <article class="ext">
+              <h3>代码与扩展运行时 <span class="badge delivered">已交付</span></h3>
+              <p>
+                代码节点标准/信任权限档位、JavaScript vm 沙箱、密钥隔离、Python/PowerShell
+                AppContainer + Job Object 脚本沙箱与网络/文件隔离、插件清单/签名/加载/执行运行时、
+                安装与权限确认 UI、升级权限差异与在线吊销均已交付；JavaScript 标准档仍使用
+                node:vm，正式代码签名与干净 VM 验收属于外部发布门槛。
+              </p>
+            </article>
+            <article class="ext">
+              <h3>插件市场与吊销 <span class="badge delivered">已交付</span></h3>
+              <p>
+                插件提交、签名校验、审核/驳回、公开列表、发布者分成、在线吊销与客户端同步已交付；
+                真实支付/发票与行业扩展属于外部门槛。
+              </p>
+            </article>
+          </div>
+          <div class="flow-card">
+            <div class="flow-title">
+              <div>
+                <h3>插件信任链 · Plugin Trust Chain</h3>
+                <p>
+                  从清单到运行权限逐层校验；无效签名、路径穿越、符号链接和 node_modules 都会被拒绝。
+                </p>
+              </div>
+              <span class="badge delivered">验证/执行/安装/升级/吊销已交付</span>
+            </div>
+            <div class="flow-strip">
+              <div class="flow-step">
+                <b>清单</b><span>ID / semver / entry / permissions</span><em>已交付</em>
+              </div>
+              <div class="flow-step">
+                <b>文件哈希</b><span>SHA-256，拒绝未知文件和 node_modules</span><em>已交付</em>
+              </div>
+              <div class="flow-step">
+                <b>Ed25519 签名</b><span>清单 + 文件哈希的规范化 JSON</span><em>已交付</em>
+              </div>
+              <div class="flow-step">
+                <b>可信公钥</b><span>keyId → publicKey 注册表</span><em>已交付</em>
+              </div>
+              <div class="flow-step">
+                <b>权限审查</b><span>standard / trusted、权限展示与增权确认</span><em>已交付</em>
+              </div>
+              <div class="flow-step">
+                <b>安装 / 启用</b><span>权限确认、启用/禁用/卸载、审计</span><em>已交付</em>
+              </div>
+              <div class="flow-step">
+                <b>升级 / 吊销</b><span>重签、权限差异、在线吊销</span><em>已交付</em>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="layer">
+          <div class="layer-head">
+            <div class="layer-num">07</div>
+            <div>
+              <h2>部署与运行保障 · Deployment &amp; Assurance</h2>
+              <p>本地与云端、执行端与设备端的实际拓扑，以及可观测、备份恢复和剩余边界。</p>
+            </div>
+            <span class="badge delivered">主链路已交付</span>
+          </div>
+          <div class="flow-card">
+            <div class="flow-title">
+              <div>
+                <h3>部署拓扑 · Deployment Topology</h3>
+                <p>
+                  Windows 客户端与本地 Worker
+                  负责交互执行；云端控制面、PostgreSQL/S3、无人值守服务和 Android 设备池分工明确。
+                </p>
+              </div>
+              <span class="badge delivered">主链路已交付</span>
+            </div>
+            <div class="flow-strip">
+              <div class="flow-step">
+                <b>Windows 客户端</b><span>Tauri + React；任务、画布、运行证据</span><em>本地</em>
+              </div>
+              <div class="flow-step">
+                <b>本地运行时</b><span>Node + Python sidecar；浏览器/桌面/移动/数据 Worker</span
+                ><em>本地</em>
+              </div>
+              <div class="flow-step">
+                <b>云端 API</b><span>租户、队列、发布、证据元数据、审计</span><em>云端</em>
+              </div>
+              <div class="flow-step">
+                <b>PostgreSQL + S3</b><span>关系数据、内容寻址证据、保留策略</span><em>云端</em>
+              </div>
+              <div class="flow-step">
+                <b>无人值守服务</b><span>LocalSystem + 用户会话代理、租约、远程输入</span
+                ><em>Windows</em>
+              </div>
+              <div class="flow-step">
+                <b>Android 设备池</b><span>自研 ADB Worker、设备锁、并行分发</span><em>Android</em>
+              </div>
+            </div>
+          </div>
+          <div class="assurance-grid">
+            <div class="assurance">
+              <h3>可观测 · SLO · 容量</h3>
+              <p>
+                结构化日志、进度事件、变量快照、失败证据、指标、告警、SLO、容量/成本视图、
+                实例心跳、跨实例日志聚合与容量趋势均已交付。
+              </p>
+              <span class="badge delivered">已交付</span>
+            </div>
+            <div class="assurance">
+              <h3>备份 · 恢复 · 灾备</h3>
+              <p>
+                带 SHA-256 校验和的云端备份导出/恢复、幂等键、死信队列和灾备演练已落地；PostgreSQL
+                pg_dump/pg_restore 原生备份、行数清单、恢复演练与 RPO/RTO 目标已落地。
+              </p>
+              <span class="badge delivered">已交付</span>
+            </div>
+            <div class="assurance">
+              <h3>平台外部门槛</h3>
+              <p>
+                正式支付/发票、连接器行业扩展、iOS/真机、代码签名/干净 VM/试点 SLA 属于外部门槛。
+              </p>
+              <span class="badge planned">规划中</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="crosscut">
+          <div>
+            <div class="pos-kicker">CROSS-CUTTING</div>
+            <h3>横切能力</h3>
+            <p>贯穿能力域、执行和治理，而不是单独一层。</p>
+          </div>
+          <div class="item">
+            <h3>安全</h3>
+            <p>DPAPI、日志脱敏、租户 RLS、代码权限档位、插件签名验证、远程会话授权与审计。</p>
+          </div>
+          <div class="item">
+            <h3>可观测 / SLO</h3>
+            <p>
+              日志、证据、指标、SLO、定时评估和 Webhook 重试、请求 trace、多实例调度锁、
+              实例心跳与跨实例日志/容量趋势已交付。
+            </p>
+          </div>
+          <div class="item">
+            <h3>可靠性与灾备</h3>
+            <p>幂等键、死信队列、云备份导出/恢复、终态补偿队列项和灾备演练已落地。</p>
+          </div>
+          <div class="item">
+            <h3>兼容性</h3>
+            <p>Windows 10/11、Android、Chromium / Edge；真实设备与软件矩阵持续补。</p>
+          </div>
+          <div class="item">
+            <h3>国际化</h3>
+            <p>中英文界面与语义化 key；更多语言和 RTL 仍待扩展。</p>
+          </div>
+        </section>
+
+        <footer>
+          <div>
+            <div class="pos-kicker">DEPLOYMENT</div>
+            <h3 style="margin: 6px 0 0; font-size: 15px">部署形态</h3>
+            <div class="deploy">
+              <span>桌面客户端（Tauri）</span>
+              <span>本地运行时：Node + Python Sidecar</span>
+              <span>云端 API + PostgreSQL + S3 兼容存储</span>
+              <span>Windows 无人值守服务</span>
+              <span>浏览器身份 / 代理 / 指纹</span>
+              <span>Android ADB 设备池</span>
+              <span>控制面：队列 / 租约 / 机器人</span>
+              <span>数据面：证据 / 凭证 / 保留</span>
+            </div>
+            <div class="legend">
+              <span class="badge delivered">已交付</span>
+              <span class="badge partial">部分交付</span>
+              <span class="badge planned">规划中 / 外部门槛</span>
+            </div>
+            <p class="foot-note">
+              口径：已交付 = 仓库代码与测试；部分交付 = 仍有产品内代码缺口；规划中 =
+              外部门槛或后续增强。当前没有产品内“部分交付”项，剩余均为外部门槛或后续增强。
+            </p>
+          </div>
+          <div class="roadmap">
+            <div class="pos-kicker">NEXT / ROADMAP</div>
+            <p><b>平台化：</b>连接器行业扩展、真实支付与发票通道。</p>
+            <p><b>执行：</b>静默安装回滚与跨实例 Runner 运维。</p>
+            <p><b>治理：</b>支付/发票接入。</p>
+            <p>
+              <b>端侧：</b>自研移动栈增强（无线配对与健康检查已落地）、iOS（独立
+              macOS/XCTest）、真实设备矩阵。
+            </p>
+            <p><b>发布：</b>正式代码签名、干净 VM 验收、试点与 SLA。</p>
+            <div class="foot-note">
+              顶班同事· Automation Platform Blueprint · 规划项不代表已交付
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>

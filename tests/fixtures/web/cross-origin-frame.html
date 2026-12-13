@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DingBanTongShi Cross-origin Frame Fixture</title>
+  </head>
+  <body>
+    <iframe
+      id="frame"
+      sandbox="allow-scripts"
+      srcdoc="<!doctype html><button id='iframe-button'>跨域按钮</button><p id='iframe-text'>cross ready</p><script>document.getElementById('iframe-button').addEventListener('click',()=>{document.getElementById('iframe-text').textContent='cross clicked';});</script>"
+    ></iframe>
+  </body>
+</html>

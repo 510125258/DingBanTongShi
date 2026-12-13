@@ -1,0 +1,38 @@
+{
+  "name": "@dingbantongshi/cloud-api",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/server.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run",
+    "dev": "node dist/server.js",
+    "start": "node dist/server.js",
+    "backup": "node dist/backup-cli.js",
+    "backup:list": "node dist/backup-cli.js --list"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1187.0",
+    "@dingbantongshi/cloud-domain": "workspace:*",
+    "@dingbantongshi/connector-contract": "workspace:*",
+    "@dingbantongshi/plugin-contract": "workspace:*",
+    "@dingbantongshi/plugin-loader": "workspace:*",
+    "@dingbantongshi/python-worker-client": "workspace:*",
+    "ldapts": "^9.3.6",
+    "pg": "8.23.1",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@dingbantongshi/workflow-schema": "workspace:*",
+    "@types/ldapjs": "^3.0.6",
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.23.1",
+    "ldapjs": "^3.0.7",
+    "typescript": "^5.6.3",
+    "vitest": "^4.1.12"
+  }
+}

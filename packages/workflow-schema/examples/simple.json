@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "0.1",
+  "workflowId": "sample-browser-download",
+  "name": "示例：下载文件",
+  "description": "打开网页、点击下载并保存到指定目录。",
+  "variables": {
+    "downloadDir": {
+      "type": "string",
+      "value": "C:/DingBanTongShi/Downloads"
+    }
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "browser.open",
+      "title": "打开网页",
+      "params": {
+        "url": "https://example.com"
+      }
+    },
+    {
+      "id": "n2",
+      "type": "browser.click",
+      "title": "点击下载",
+      "params": {
+        "target": "下载"
+      },
+      "retry": 2,
+      "timeoutMs": 15000
+    },
+    {
+      "id": "n3",
+      "type": "browser.download",
+      "title": "保存文件",
+      "params": {
+        "saveTo": "{{downloadDir}}"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    }
+  ]
+}

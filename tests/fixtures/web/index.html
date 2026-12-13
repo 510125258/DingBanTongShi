@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DingBanTongShi Fixture</title>
+  </head>
+  <body>
+    <h1 id="title">DingBanTongShi 测试页</h1>
+
+    <label for="name">姓名</label>
+    <input id="name" type="text" />
+
+    <label for="plan">套餐</label>
+    <select id="plan">
+      <option value="basic">基础</option>
+      <option value="pro">专业</option>
+    </select>
+
+    <button id="submit">提交</button>
+    <p id="result"></p>
+
+    <table id="orders">
+      <thead>
+        <tr>
+          <th>订单</th>
+          <th>金额</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>A-1</td>
+          <td>100</td>
+        </tr>
+        <tr>
+          <td>B-2</td>
+          <td>200</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <a id="download" href="/download/report.csv" download="report.csv">下载报表</a>
+
+    <div id="drag-source" draggable="true">拖我</div>
+    <div id="drop-target">放到这里</div>
+    <div id="context-area">右键区域</div>
+    <p id="context-result"></p>
+    <label for="date">日期</label>
+    <input id="date" type="date" />
+
+    <label for="upload">上传文件</label>
+    <input id="upload" type="file" />
+    <div id="upload-name"></div>
+
+    <iframe id="frame" src="/iframe.html" width="420" height="160"></iframe>
+
+    <a id="new-tab" href="/new-tab.html" target="_blank">打开新标签页</a>
+
+    <button id="dialog-alert">弹出提示</button>
+    <button id="dialog-confirm">弹出确认</button>
+    <button id="dialog-prompt">弹出输入</button>
+    <p id="dialog-result"></p>
+
+    <my-card></my-card>
+
+    <script>
+      customElements.define(
+        'my-card',
+        class extends HTMLElement {
+          constructor() {
+            super();
+            const root = this.attachShadow({ mode: 'open' });
+            root.innerHTML = `
+              <button id="shadow-button">影子按钮</button>
+              <span id="shadow-text">影子内容</span>
+            `;
+            root.getElementById('shadow-button').addEventListener('click', () => {
+              root.getElementById('shadow-text').textContent = 'shadow clicked';
+            });
+          }
+        },
+      );
+
+      document.getElementById('submit').addEventListener('click', () => {
+        document.getElementById('result').textContent =
+          '你好，' + document.getElementById('name').value;
+      });
+
+      document.getElementById('upload').addEventListener('change', (event) => {
+        const file = event.target.files && event.target.files[0];
+        document.getElementById('upload-name').textContent = file ? file.name : '';
+      });
+
+      document.getElementById('dialog-alert').addEventListener('click', () => {
+        alert('DingBanTongShi alert');
+      });
+      document.getElementById('dialog-confirm').addEventListener('click', () => {
+        document.getElementById('dialog-result').textContent = confirm('继续吗？')
+          ? 'confirmed'
+          : 'dismissed';
+      });
+      document.getElementById('dialog-prompt').addEventListener('click', () => {
+        document.getElementById('dialog-result').textContent = prompt('输入内容', '默认');
+      });
+
+      document.getElementById('drag-source').addEventListener('dragstart', (event) => {
+        event.dataTransfer.setData('text/plain', 'dragged');
+      });
+      document.getElementById('drop-target').addEventListener('dragover', (event) => {
+        event.preventDefault();
+      });
+      document.getElementById('drop-target').addEventListener('drop', (event) => {
+        event.preventDefault();
+        document.getElementById('context-result').textContent =
+          event.dataTransfer.getData('text/plain');
+      });
+      document.getElementById('context-area').addEventListener('contextmenu', (event) => {
+        event.preventDefault();
+        document.getElementById('context-result').textContent = 'right clicked';
+      });
+    </script>
+  </body>
+</html>

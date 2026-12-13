@@ -1,0 +1,36 @@
+{
+  "name": "@dingbantongshi/mobile-worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "bin",
+    "assets"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run test/unit",
+    "test:device": "vitest run test/device",
+    "record": "node bin/mobile-record.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.18.2",
+    "typescript": "^5.6.3",
+    "vitest": "^4.1.12"
+  },
+  "dependencies": {
+    "ws": "^8.23.2"
+  },
+  "license": "Apache-2.0"
+}

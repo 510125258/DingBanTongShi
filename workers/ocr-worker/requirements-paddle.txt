@@ -1,0 +1,4 @@
+# Evaluation only; not shipped with v1.
+paddleocr==2.7.3
+paddlepaddle==2.6.2
+numpy<2

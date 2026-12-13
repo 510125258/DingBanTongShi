@@ -1,0 +1,20 @@
+{
+  "name": "@dingbantongshi/example-hello-connector",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dingbantongshi/connector-sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@dingbantongshi/connector-runtime": "workspace:*",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.6.3",
+    "vitest": "^4.1.12"
+  }
+}

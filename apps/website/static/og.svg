@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#07110f"/>
+  <rect x="0" y="0" width="1200" height="630" fill="url(#grid)" opacity="0.55"/>
+  <defs>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#16302a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="90" y="78" width="104" height="104" rx="26" fill="#0d1c19" stroke="#243b35"/>
+  <g transform="translate(106 94) scale(0.75)">
+    <circle cx="34" cy="26" r="10" fill="#8fe3d2"/>
+    <path d="M14 72 C14 54 22 44 34 44 C46 44 54 54 54 72 Z" fill="#8fe3d2"/>
+    <circle cx="62" cy="26" r="10" fill="none" stroke="#ff7a4d" stroke-width="5"/>
+    <path d="M42 72 C42 54 50 44 62 44 C74 44 82 54 82 72" fill="none" stroke="#ff7a4d" stroke-width="5" stroke-linecap="round"/>
+</g>
+  <text x="220" y="128" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="34" font-weight="700" fill="#edf5f1">顶班同事</text>
+  <text x="220" y="162" font-family="Segoe UI, sans-serif" font-size="13" letter-spacing="4" fill="#9bb4ac">DINGBAN TONGSHI</text>
+  <text x="90" y="300" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="64" font-weight="800" fill="#edf5f1">不会技术，也能让电脑替你干活</text>
+  <text x="90" y="372" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="30" fill="#b8cbc5">录一遍、选个模板，重复的网页、Excel、文件操作自动完成。</text>
+  <text x="90" y="424" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="26" fill="#8aa39c">Windows 本地执行 · 业务数据不上传云端</text>
+  <rect x="90" y="496" width="260" height="64" rx="14" fill="#0e5f54"/>
+  <text x="220" y="537" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#edf5f1">免费下载</text>
+  <text x="1110" y="572" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="16" fill="#718a82">dingbantongshi.dev</text>
+</svg>

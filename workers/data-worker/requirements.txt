@@ -1,0 +1,16 @@
+openpyxl>=3.1
+redis>=6.0
+pymongo>=4.10
+oracledb>=2.0
+pywin32>=306
+pymysql>=1.1
+psycopg2-binary>=2.9
+pyodbc>=5.0
+paramiko>=3.4
+boto3>=1.34
+qrcode[pil]>=8.0
+zxing-cpp==2.2.0
+pytest>=8.0
+pyftpdlib>=1.5
+mockupdb>=1.8
+ruff>=0.8

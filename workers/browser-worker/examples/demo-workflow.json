@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "0.1",
+  "workflowId": "desktop-demo",
+  "name": "客户端示例流程",
+  "description": "打开一个本地 data URL，填写、点击、读取表格并写入 Excel。",
+  "variables": {
+    "orders": { "type": "table" }
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "browser.open",
+      "title": "打开示例页面",
+      "params": {
+        "url": "data:text/html;charset=utf-8,<html><body><h1 id='title'>DingBanTongShi</h1><input id='name'><button id='go'>Go</button><table id='orders'><tr><th>订单</th><th>金额</th></tr><tr><td>A-1</td><td>100</td></tr></table></body></html>"
+      }
+    },
+    {
+      "id": "n2",
+      "type": "browser.type",
+      "title": "填写姓名",
+      "params": {
+        "target": "#name",
+        "value": "张三"
+      }
+    },
+    {
+      "id": "n3",
+      "type": "browser.click",
+      "title": "点击按钮",
+      "params": {
+        "target": "#go"
+      }
+    },
+    {
+      "id": "n4",
+      "type": "browser.readTable",
+      "title": "读取表格",
+      "params": {
+        "target": "#orders",
+        "output": "orders"
+      }
+    },
+    {
+      "id": "n5",
+      "type": "data.excel.write",
+      "title": "写入 Excel",
+      "params": {
+        "path": "C:/DingBanTongShi/Demo/orders.xlsx",
+        "sheet": "Orders",
+        "values": "{{orders}}"
+      }
+    }
+  ],
+  "edges": [
+    { "from": "n1", "to": "n2" },
+    { "from": "n2", "to": "n3" },
+    { "from": "n3", "to": "n4" },
+    { "from": "n4", "to": "n5" }
+  ]
+}

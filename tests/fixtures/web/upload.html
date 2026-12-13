@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DingBanTongShi Upload Fixture</title>
+  </head>
+  <body>
+    <h1>文件上传</h1>
+    <label for="upload">选择文件</label>
+    <input id="upload" type="file" multiple />
+    <button id="upload-trigger" type="button">选择文件（按钮）</button>
+    <p id="upload-result"></p>
+    <script>
+      document.getElementById('upload').addEventListener('change', (event) => {
+        const files = [...event.target.files].map((file) => file.name).join(', ');
+        document.getElementById('upload-result').textContent = files;
+      });
+      document.getElementById('upload-trigger').addEventListener('click', () => {
+        document.getElementById('upload').click();
+      });
+    </script>
+  </body>
+</html>

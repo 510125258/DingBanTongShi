@@ -1,0 +1,45 @@
+{
+  "name": "@dingbantongshi/desktop",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "@dingbantongshi/business-actions": "workspace:*",
+    "@dingbantongshi/execution-logger": "workspace:*",
+    "@dingbantongshi/local-scheduler": "workspace:*",
+    "@dingbantongshi/plugin-contract": "workspace:*",
+    "@dingbantongshi/recorder-core": "workspace:*",
+    "@dingbantongshi/workflow-schema": "workspace:*",
+    "@tauri-apps/api": "^2.0.0",
+    "@tauri-apps/plugin-notification": "^2.8.1",
+    "@xyflow/react": "12.12.1",
+    "antd": "^6.7.3",
+    "dayjs": "1.11.23",
+    "echarts": "^6.1.0",
+    "i18next": "^27.2.11",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-i18next": "^18.0.3"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0",
+    "vitest": "^4.1.12"
+  },
+  "license": "Apache-2.0"
+}

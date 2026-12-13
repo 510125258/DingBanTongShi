@@ -1,0 +1,44 @@
+{
+  "name": "@dingbantongshi/browser-worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run test/unit",
+    "test:e2e": "vitest run test/e2e",
+    "smoke": "node bin/smoke.mjs",
+    "run-workflow": "node bin/run-workflow.mjs",
+    "record": "node bin/record.mjs",
+    "ai:eval": "node bin/ai-eval.mjs"
+  },
+  "dependencies": {
+    "@dingbantongshi/business-actions": "workspace:*",
+    "@dingbantongshi/execution-logger": "workspace:*",
+    "@dingbantongshi/mobile-worker": "workspace:*",
+    "@dingbantongshi/python-worker-client": "workspace:*",
+    "@dingbantongshi/recorder-core": "workspace:*",
+    "@dingbantongshi/run-store": "workspace:*",
+    "@dingbantongshi/workflow-engine": "workspace:*",
+    "@dingbantongshi/workflow-schema": "workspace:*",
+    "playwright": "^1.50.0",
+    "@dingbantongshi/plugin-runtime": "workspace:*",
+    "@dingbantongshi/plugin-loader": "workspace:*",
+    "@dingbantongshi/connector-runtime": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.6.3",
+    "vitest": "^4.1.12"
+  },
+  "license": "Apache-2.0"
+}

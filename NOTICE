@@ -1,0 +1,14 @@
+DingBanTongShi
+Copyright 2026 DingBanTongShi contributors
+
+This product includes software developed by the DingBanTongShi project.
+
+DingBanTongShi, including its desktop client, workers, SDKs, cloud API,
+customer console, platform admin and website, is licensed under the Apache
+License, Version 2.0. See LICENSE in this repository.
+
+DingBanTongShi includes third-party software. See THIRD_PARTY_NOTICES.md for the
+major components and generation commands.
+
+The DingBanTongShi name, logo and visual identity are not licensed under
+Apache-2.0. Forks must not imply endorsement by the project.

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DingBanTongShi Recorder Fixture</title>
+  </head>
+  <body>
+    <h1>录制器覆盖测试</h1>
+    <button id="main-button">主按钮</button>
+    <a id="open-popup" href="/new-tab.html" target="_blank">打开新标签</a>
+    <textarea id="notes"></textarea>
+    <div id="shadow-host"></div>
+    <iframe id="frame" src="/iframe.html" title="录制子页面"></iframe>
+    <script>
+      const shadow = document.getElementById('shadow-host').attachShadow({ mode: 'open' });
+      shadow.innerHTML = '<button id="shadow-button">影子按钮</button><input id="shadow-input" />';
+    </script>
+  </body>
+</html>

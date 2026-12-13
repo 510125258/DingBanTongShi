@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "dingbantongshi.example.hello",
+  "name": "Hello Plugin",
+  "version": "1.0.0",
+  "entry": "dist/index.mjs",
+  "permissions": ["workspace:read"],
+  "description": "Minimal DingBanTongShi plugin example.",
+  "nodes": [
+    {
+      "id": "greet",
+      "name": "Hello Greet",
+      "description": "Greet a name with a custom plugin node.",
+      "icon": "👋",
+      "actionId": "greet",
+      "fields": [
+        {
+          "key": "name",
+          "label": "Name",
+          "kind": "text",
+          "placeholder": "Ada"
+        }
+      ],
+      "output": { "name": "helloResult", "type": "string" }
+    }
+  ]
+}

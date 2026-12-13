@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DingBanTongShi Iframe Fixture</title>
+  </head>
+  <body>
+    <button id="iframe-button">iframe 按钮</button>
+    <p id="iframe-text">iframe ready</p>
+    <script>
+      document.getElementById('iframe-button').addEventListener('click', () => {
+        document.getElementById('iframe-text').textContent = 'iframe clicked';
+      });
+    </script>
+  </body>
+</html>
